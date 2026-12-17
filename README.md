@@ -6,7 +6,7 @@
 
 ## 動かし方
 
-`index.html` 1ファイルで動きます。ビルドは不要です。
+ビルドは不要です。ファイルの役割と技術選定の理由は [docs/tech-selection.md](docs/tech-selection.md) にまとめています。テストは `node --test`（Node.js 22以上）で動きます。
 
 - いちばん手軽な方法：`index.html` をブラウザで直接開く（地図はイラスト表示になることがあります。OpenStreetMapは、ファイルを直接開いたページからの読み込みを受け付けないためです）
 - VS Codeで開発する場合：拡張機能「Live Server」を入れて、`index.html` を右クリック →「Open with Live Server」
@@ -45,19 +45,21 @@ URLの `#` で画面を切り替えています。
 
 ## データの追加・更新
 
-`<script>` の中の2つの配列を編集します。
+`data.js` だけを編集します。
 
 - `spots`：スポット情報。`presetId` で光のレシピと紐づけます
 - `presets`：光のレシピ。`effectType`（bokeh / wave / star / aurora / candle）、`backgroundColor`、`palette`、`brightness`、`speed`、`density`、`particleSize`、`twinkleIntensity`
 
-開催情報（期間・時間・料金・URL）は2026年12月13日時点の公開情報です。毎シーズン変わるので、公式サイトで確認してから更新し、`checkedAt` も書き換えてください。確認できていない項目は `null` にしておくと「確認中」と表示されます。
+日付は `YYYY-MM-DD` で書きます。開催情報は毎シーズン変わるので、公式サイトで確認してから更新し、`checkedAt` も書き換えてください。確認できていない項目は `null` にしておくと「確認中」と表示されます。`endDate` を過ぎると「終了しました」と自動で表示されます。
+
+スポットの `id` は変えないでください。お気に入りや訪問済みの記録が `id` でつながっています。直したあとは `node --test` で書き間違いを確認できます。
 
 ## 地図について
 
 - 地図画像はOpenStreetMapのタイルを使っています。画面右下の著作権表示（© OpenStreetMap contributors）は消さないでください
-- OpenStreetMapのタイルは個人利用の範囲なら無料で使えます。アクセスが多くなる公開サービスにする場合は、MapTilerなどのタイル配信サービスへの切り替えを検討してください
+- OpenStreetMapのタイルは[利用条件](https://operations.osmfoundation.org/policies/tiles/)を守れば無料で使えますが、動作の保証はありません。アクセスが多くなったら、`data.js` の `mapTiles` を別の配信サービスに切り替えてください
 - 地図画像を読み込めない環境（オフラインなど）では、自動でイラスト地図に切り替わります
 
 ## 保存データ
 
-ブラウザのlocalStorageに `illumination-collection:v1` というキーで保存しています。リセットしたいときは、ブラウザの開発者ツールでこのキーを削除してください。
+ブラウザのlocalStorageに `illumination-collection:v1` というキーで保存しています。端末ごとに別で、同期はしません。「光を集める」の下にある「コレクションをファイルに保存」でバックアップし、「ファイルから復元」で戻せます。復元は、今あるものを消さずに足りないものだけを加えます。
