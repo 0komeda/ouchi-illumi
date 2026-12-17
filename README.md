@@ -8,7 +8,7 @@
 
 `index.html` 1ファイルで動きます。ビルドは不要です。
 
-- いちばん手軽な方法：`index.html` をブラウザで直接開く
+- いちばん手軽な方法：`index.html` をブラウザで直接開く（地図はイラスト表示になることがあります。OpenStreetMapは、ファイルを直接開いたページからの読み込みを受け付けないためです）
 - VS Codeで開発する場合：拡張機能「Live Server」を入れて、`index.html` を右クリック →「Open with Live Server」
 - スマホで試す場合：Live Serverを起動したPCと同じWi-Fiにつなぎ、`http://<PCのIPアドレス>:5500` を開く
 
