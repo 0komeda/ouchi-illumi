@@ -14,19 +14,1131 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Shippori+Mincho:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--green:#18382D;--wine:#742E36;--gold:#C6A568;--cream:#F4EBD7;--night:#14232E;--glow:#FFE4AD;--en:"Cormorant Garamond",Georgia,serif;--ja:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--noise),radial-gradient(120% 80% at 50% 0%,#1f4637 0%,var(--green) 45%,#0f261e 100%) fixed;color:var(--cream);font:16px/1.7 var(--ja);overflow-x:clip}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.shell{max-width:480px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:calc(96px + env(safe-area-inset-bottom));position:relative}
-html.lit,html.lit body{overflow:hidden;overscroll-behavior:none}
-.en{font-family:var(--en);font-style:italic;font-weight:500;letter-spacing:.02em}
-.sample{font-size:13px;color:rgba(244,235,215,.65);margin:8px 0 0}
-.frame{border:1px solid var(--gold);border-radius:6px;position:relative}
-.frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(198,165,104,.35);border-radius:3px;pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root {
+  color-scheme: dark;
+  --green: #18382d;
+  --wine: #742e36;
+  --gold: #c6a568;
+  --cream: #f4ebd7;
+  --night: #14232e;
+  --glow: #ffe4ad;
+  --en: "Cormorant Garamond", Georgia, serif;
+  --ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background:
+    var(--noise),
+    radial-gradient(120% 80% at 50% 0%, #1f4637 0%, var(--green) 45%, #0f261e 100%) fixed;
+  color: var(--cream);
+  font: 16px/1.7 var(--ja);
+  overflow-x: clip;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  position: relative;
+}
+html.lit,
+html.lit body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.en {
+  font-family: var(--en);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.sample {
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.65);
+  margin: 8px 0 0;
+}
+.frame {
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  position: relative;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(198, 165, 104, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 6px;
+}
+.top h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.top .en {
+  display: block;
+  font-size: 15px;
+  color: var(--gold);
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(198, 165, 104, 0.5);
+  border-radius: 50%;
+  background: rgba(20, 35, 46, 0.5);
+  color: var(--cream);
+  flex: none;
+}
+.iconbtn svg {
+  width: 20px;
+  height: 20px;
+}
+nav.tabs {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(480px, 100%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(15, 38, 30, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--gold);
+  padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+  z-index: 20;
+}
+nav.tabs a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding-top: 6px;
+  color: rgba(244, 235, 215, 0.65);
+  text-decoration: none;
+  font-size: 12px;
+}
+nav.tabs svg {
+  width: 22px;
+  height: 22px;
+}
+nav.tabs a[aria-current="page"] {
+  color: var(--glow);
+}
+nav.tabs a[aria-current="page"] svg {
+  filter: drop-shadow(0 0 6px rgba(255, 228, 173, 0.8));
+}
+
+/* home */
+.hero {
+  position: relative;
+  margin: 14px 14px 0;
+  padding: 22px 18px 20px;
+  background: var(--noise), radial-gradient(90% 70% at 50% 35%, #24394a, var(--night));
+  text-align: center;
+  overflow: hidden;
+}
+.hero h1 {
+  margin: 0;
+  font: italic 600 clamp(34px, 10vw, 44px)/1.05 var(--en);
+  color: var(--glow);
+  text-shadow: 0 0 18px rgba(255, 228, 173, 0.45);
+}
+.hero .ja {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin: 6px 0 0;
+}
+.hero .copy {
+  font-size: 17px;
+  margin: 10px 0 0;
+  color: var(--cream);
+}
+.hero .holly {
+  position: absolute;
+  width: 74px;
+  height: 50px;
+  top: -6px;
+}
+.hero .holly.l {
+  left: -8px;
+  transform: rotate(-18deg);
+}
+.hero .holly.r {
+  right: -8px;
+  transform: scaleX(-1) rotate(-18deg);
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+.tw {
+  animation: tw 3.2s ease-in-out infinite;
+}
+@keyframes tw {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.entries {
+  display: grid;
+  gap: 12px;
+  padding: 18px 14px 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--noise), linear-gradient(135deg, rgba(116, 46, 54, 0.9), rgba(88, 32, 40, 0.95));
+}
+.entry:nth-child(2) {
+  background: var(--noise), linear-gradient(135deg, #1f4637, #163126);
+}
+.entry:nth-child(3) {
+  background: var(--noise), linear-gradient(135deg, #22384a, var(--night));
+}
+.entry .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--glow);
+}
+.entry .ic svg {
+  width: 26px;
+  height: 26px;
+}
+.entry b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.entry small {
+  display: block;
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.75);
+}
+.entry .en {
+  font-size: 15px;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.entry > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+}
+.sec {
+  padding: 26px 14px 0;
+}
+.sec h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.sec h3 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+.sec h3 .en {
+  font-size: 15px;
+  color: var(--gold);
+  margin-inline-start: auto;
+  font-weight: 500;
+}
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.rail > a {
+  flex: 0 0 72%;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: var(--cream);
+  background: rgba(20, 35, 46, 0.6);
+  padding: 8px;
+}
+.photo {
+  aspect-ratio: 4/3;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+}
+.rail b {
+  display: block;
+  margin: 8px 4px 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.rail small {
+  display: block;
+  margin: 0 4px 4px;
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.7);
+}
+.sw {
+  display: flex;
+  gap: 4px;
+  margin: 4px;
+}
+.sw i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 235, 215, 0.4);
+}
+
+/* map + list */
+.search {
+  margin: 8px 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: var(--cream);
+  color: var(--green);
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+}
+.search input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 16px;
+  min-height: 46px;
+  outline: none;
+}
+.search svg {
+  width: 18px;
+  height: 18px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 14px 2px;
+  scrollbar-width: none;
+}
+.chips button {
+  flex: none;
+  min-height: 40px;
+  padding: 4px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(198, 165, 104, 0.6);
+  background: transparent;
+  font-size: 14px;
+}
+.chips button[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--gold);
+  color: var(--glow);
+}
+.mapbox {
+  margin: 12px 14px 0;
+  aspect-ratio: 5/4;
+  position: relative;
+  overflow: hidden;
+  background: var(--noise), radial-gradient(circle at 70% 30%, #efe2c4, #dcc9a0);
+  color: var(--green);
+}
+.mapbox {
+  isolation: isolate;
+}
+.illus-l {
+  position: absolute;
+  inset: 0;
+}
+#lmap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #e6d8b8;
+  font: 14px/1.5 var(--ja);
+}
+.mapbox.illus #lmap {
+  display: none;
+}
+.mapbox.real .illus-l {
+  display: none;
+}
+.mapbox:not(.illus) .tag {
+  display: none;
+}
+#lmap .leaflet-tile-pane {
+  filter: sepia(0.35) saturate(0.85) brightness(1.02);
+}
+.lpin {
+  color: var(--wine);
+  background: none;
+  border: 0;
+}
+.lpin svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+#lmap .leaflet-popup-content-wrapper {
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: var(--cream);
+  color: var(--green);
+}
+#lmap .leaflet-popup-content a {
+  color: var(--wine);
+  font-weight: 700;
+  display: inline-block;
+  padding: 6px 0;
+}
+#lmap a.leaflet-control-zoom-in,
+#lmap a.leaflet-control-zoom-out {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  color: var(--green);
+}
+.dbody .ev {
+  margin: 0;
+  font-size: 16px;
+  color: var(--green);
+}
+dl.info dd a {
+  color: var(--wine);
+  font-weight: 700;
+}
+.mapbox svg.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mapbox .pinb {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: end center;
+  color: var(--wine);
+}
+.mapbox .pinb svg {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+.mapbox .pinb.on {
+  color: #b3313d;
+  z-index: 2;
+}
+.mapbox .pinb.on svg {
+  width: 38px;
+  height: 38px;
+}
+.mapbox .tag {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: rgba(24, 56, 45, 0.75);
+}
+.mapbox .rose {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 46px;
+  height: 46px;
+  color: var(--wine);
+}
+.list {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 44px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  background: rgba(20, 35, 46, 0.55);
+  color: var(--cream);
+  text-decoration: none;
+}
+.card .photo {
+  aspect-ratio: 1;
+}
+.card b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.card small {
+  display: block;
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.7);
+}
+.card .sw {
+  margin: 6px 0 0;
+}
+.fav {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+.fav svg {
+  width: 24px;
+  height: 24px;
+}
+.fav[aria-pressed="true"] {
+  color: #d9505e;
+  --f: #d9505e;
+}
+.empty {
+  padding: 26px 18px;
+  text-align: center;
+  color: rgba(244, 235, 215, 0.7);
+  font-size: 15px;
+}
+
+/* detail */
+.dhero {
+  position: relative;
+  margin: 0 0 0;
+}
+.dhero .photo {
+  aspect-ratio: 4/3.4;
+  border-radius: 0;
+}
+.dhero .iconbtn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+.dbody {
+  position: relative;
+  margin: -38px 14px 0;
+  padding: 20px 18px 18px;
+  background: var(--noise), var(--cream);
+  color: var(--green);
+  z-index: 1;
+}
+.dbody::after {
+  border-color: rgba(116, 46, 54, 0.35);
+}
+.dbody .holly {
+  position: absolute;
+  width: 64px;
+  height: 44px;
+  right: -10px;
+  top: -22px;
+}
+.dbody h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.dbody .loc {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--wine);
+}
+.acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.acts button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(24, 56, 45, 0.4);
+  background: transparent;
+  color: var(--green);
+  border-radius: 4px;
+  font-size: 15px;
+}
+.acts svg {
+  width: 20px;
+  height: 20px;
+}
+.acts button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--cream);
+  --f: #d9505e;
+  --c: var(--cream);
+}
+.acts .vis[aria-pressed="true"] {
+  --f: var(--gold);
+  --c: var(--green);
+}
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 58px;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--wine);
+  outline-offset: 2px;
+  border-radius: 4px;
+  background: var(--noise), linear-gradient(180deg, #8a3842, var(--wine));
+  color: var(--glow);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(255, 228, 173, 0.35);
+  text-decoration: none;
+}
+.go svg {
+  width: 22px;
+  height: 22px;
+}
+dl.info {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  margin: 18px 0 0;
+  font-size: 15px;
+}
+dl.info dt,
+dl.info dd {
+  margin: 0;
+  padding: 9px 0;
+  border-top: 1px dashed rgba(116, 46, 54, 0.35);
+}
+dl.info dt {
+  color: var(--wine);
+}
+dl.info dd.tbd {
+  color: rgba(24, 56, 45, 0.6);
+}
+.dbody h4 {
+  margin: 18px 0 6px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dbody h4 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--wine);
+}
+.dbody p {
+  margin: 0;
+  font-size: 15px;
+}
+.pal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+.pal div {
+  text-align: center;
+  font-size: 12px;
+  font-family: var(--en);
+}
+.pal i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 56, 45, 0.3);
+  margin-bottom: 4px;
+  box-shadow: 0 0 12px var(--g);
+}
+.recipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.recipe span {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: rgba(24, 56, 45, 0.08);
+  border: 1px solid rgba(24, 56, 45, 0.2);
+}
+.dbody .sample {
+  color: rgba(24, 56, 45, 0.65);
+}
+
+/* illumi */
+.il {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 40;
+  background: var(--ilbg, #14232e);
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+.il.hide {
+  cursor: none;
+}
+.il canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.il .ui {
+  transition: opacity 0.4s;
+}
+.il.hide .ui {
+  opacity: 0;
+  pointer-events: none;
+}
+.il .head {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.il .head .iconbtn {
+  background: rgba(10, 20, 26, 0.82);
+}
+.il .head div {
+  padding: 6px 14px;
+  background: rgba(10, 20, 26, 0.82);
+  border: 1px solid rgba(198, 165, 104, 0.5);
+  border-radius: 4px;
+}
+.il .head b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.il .head .en {
+  display: block;
+  font-size: 14px;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.sheet {
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100dvh - 110px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: var(--noise), rgba(15, 38, 30, 0.95);
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .sheet {
+    max-height: calc(100dvh - 24px);
+    left: auto;
+    right: max(12px, env(safe-area-inset-right));
+    transform: none;
+    width: min(400px, 60vw);
+    bottom: 12px;
+  }
+}
+.sheet .lbl {
+  font-size: 13px;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+.sheet .row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.sheet .row button {
+  flex: none;
+  min-height: 44px;
+  padding: 4px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(198, 165, 104, 0.5);
+  background: rgba(244, 235, 215, 0.05);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sheet .row button[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--gold);
+  color: var(--glow);
+}
+.sheet .row i {
+  width: 28px;
+  height: 10px;
+  border-radius: 5px;
+}
+.sl {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.sl input {
+  width: 100%;
+  height: 40px;
+  accent-color: var(--gold);
+}
+.sbtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sbtns button {
+  min-height: 46px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.sbtns button.pri {
+  background: var(--wine);
+  color: var(--glow);
+}
+.sbtns svg {
+  width: 18px;
+  height: 18px;
+}
+.il .head .thm {
+  display: block;
+  font-size: 12px;
+  color: rgba(244, 235, 215, 0.75);
+}
+.lrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.lrow .lbl {
+  margin: 0;
+}
+.lrow .nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 165, 104, 0.5);
+  background: transparent;
+  margin-inline-start: 6px;
+  display: inline-grid;
+  place-items: center;
+}
+.lrow .nav svg {
+  width: 18px;
+  height: 18px;
+}
+.reset {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 10px;
+  border-radius: 4px;
+  border: 1px dashed var(--gold);
+  background: transparent;
+  color: var(--glow);
+  font-size: 14px;
+}
+.st {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.75);
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.st::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(244, 235, 215, 0.35);
+}
+.st[data-s="on"]::before {
+  background: #7be495;
+  box-shadow: 0 0 8px #7be495;
+}
+.st[data-s="unsupported"]::before,
+.st[data-s="failed"]::before {
+  background: var(--gold);
+}
+.il .lvl {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  top: 50%;
+  width: 6px;
+  height: 38vh;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: rgba(244, 235, 215, 0.16);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.il .lvl.show {
+  opacity: 1;
+}
+.il .lvl i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--glow);
+  box-shadow: 0 0 12px var(--glow);
+}
+.il .slp {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  color: rgba(244, 235, 215, 0.7);
+  font-size: 14px;
+}
+.il.asleep .slp {
+  display: grid;
+}
+.il.asleep .ui,
+.il.asleep .lvl {
+  display: none;
+}
+.il .slp button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: var(--glow);
+  font-size: 16px;
+}
+.tip {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(244, 235, 215, 0.6);
+  margin: 8px 0 0;
+}
+
+/* collection */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 10px 14px 0;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.seg button {
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.seg button + button {
+  border-inline-start: 1px solid rgba(198, 165, 104, 0.5);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--wine);
+  color: var(--glow);
+}
+.xgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 14px;
+}
+.xc {
+  background: var(--noise), var(--cream);
+  color: var(--green);
+  padding: 10px 10px 12px;
+  border-color: var(--wine);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.xc::after {
+  border-color: rgba(198, 165, 104, 0.8);
+}
+.xc:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+.xc:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+.xc .holly {
+  position: absolute;
+  width: 44px;
+  height: 30px;
+  right: -8px;
+  top: -10px;
+  z-index: 1;
+}
+.xc .photo {
+  aspect-ratio: 1;
+  border: 2px solid var(--gold);
+}
+.xc .en {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: var(--wine);
+  margin-top: 6px;
+  line-height: 1.2;
+}
+.xc b {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.cnt {
+  margin: 12px 16px 0;
+  font-size: 13px;
+  color: rgba(244, 235, 215, 0.7);
+}
+.xc small {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(24, 56, 45, 0.7);
+}
+.xc .ph {
+  display: block;
+}
+.xc .rm {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: var(--glow);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+.xc .rm::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.xc a.lit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  min-height: 40px;
+  border-radius: 3px;
+  background: var(--green);
+  color: var(--glow);
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+}
+.xc a.lit svg {
+  width: 16px;
+  height: 16px;
+}
 </style>
 </head>
 <body>
@@ -44,18 +1156,6 @@ html.lit,html.lit body{overflow:hidden;overscroll-behavior:none}
  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 </svg>
 
-<style>
-.top{display:flex;align-items:center;gap:10px;padding:16px 18px 6px}
-.top h2{margin:0;font-size:20px;font-weight:700;line-height:1.2}
-.top .en{display:block;font-size:15px;color:var(--gold)}
-.iconbtn{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(198,165,104,.5);border-radius:50%;background:rgba(20,35,46,.5);color:var(--cream);flex:none}
-.iconbtn svg{width:20px;height:20px}
-nav.tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(15,38,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--gold);padding:6px 6px max(8px,env(safe-area-inset-bottom));z-index:20}
-nav.tabs a{display:grid;justify-items:center;gap:2px;min-height:52px;padding-top:6px;color:rgba(244,235,215,.65);text-decoration:none;font-size:12px}
-nav.tabs svg{width:22px;height:22px}
-nav.tabs a[aria-current=page]{color:var(--glow)}
-nav.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(255,228,173,.8))}
-</style>
 
 <div class="shell"><main id="app"></main></div>
 <nav class="tabs" id="tabs" aria-label="メインメニュー">
@@ -65,233 +1165,388 @@ nav.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(255,228,173,.8
  <a href="#collection" data-r="collection"><svg><use href="#holly"/></svg>光を集める</a>
 </nav>
 
-<style>
-/* home */
-.hero{position:relative;margin:14px 14px 0;padding:22px 18px 20px;background:var(--noise),radial-gradient(90% 70% at 50% 35%,#24394a,var(--night));text-align:center;overflow:hidden}
-.hero h1{margin:0;font:italic 600 clamp(34px,10vw,44px)/1.05 var(--en);color:var(--glow);text-shadow:0 0 18px rgba(255,228,173,.45)}
-.hero .ja{font-size:13px;letter-spacing:.2em;color:var(--gold);margin:6px 0 0}
-.hero .copy{font-size:17px;margin:10px 0 0;color:var(--cream)}
-.hero .holly{position:absolute;width:74px;height:50px;top:-6px}
-.hero .holly.l{left:-8px;transform:rotate(-18deg)}.hero .holly.r{right:-8px;transform:scaleX(-1) rotate(-18deg)}
-.scene{display:block;width:100%;height:auto;margin-top:12px}
-.tw{animation:tw 3.2s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-.entries{display:grid;gap:12px;padding:18px 14px 0}
-.entry{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:var(--cream);background:var(--noise),linear-gradient(135deg,rgba(116,46,54,.9),rgba(88,32,40,.95))}
-.entry:nth-child(2){background:var(--noise),linear-gradient(135deg,#1f4637,#163126)}
-.entry:nth-child(3){background:var(--noise),linear-gradient(135deg,#22384a,var(--night))}
-.entry .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--glow)}
-.entry .ic svg{width:26px;height:26px}
-.entry b{display:block;font-size:18px;line-height:1.3}
-.entry small{display:block;font-size:13px;color:rgba(244,235,215,.75)}
-.entry .en{font-size:15px;color:var(--gold);line-height:1.2}
-.entry>svg{width:20px;height:20px;color:var(--gold)}
-.sec{padding:26px 14px 0}
-.sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:18px}
-.sec h3 svg{width:18px;height:18px;color:var(--gold)}
-.sec h3 .en{font-size:15px;color:var(--gold);margin-inline-start:auto;font-weight:500}
-.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
-.rail>a{flex:0 0 72%;scroll-snap-align:start;text-decoration:none;color:var(--cream);background:rgba(20,35,46,.6);padding:8px}
-.photo{aspect-ratio:4/3;border-radius:3px;position:relative;overflow:hidden}
-.photo::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.45))}
-.rail b{display:block;margin:8px 4px 0;font-size:16px;line-height:1.35}
-.rail small{display:block;margin:0 4px 4px;font-size:13px;color:rgba(244,235,215,.7)}
-.sw{display:flex;gap:4px;margin:4px}
-.sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(244,235,215,.4)}
-</style>
 
-<style>
-/* map + list */
-.search{margin:8px 14px 0;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--cream);color:var(--green);border-radius:6px;border:1px solid var(--gold)}
-.search input{flex:1;border:0;background:none;color:var(--green);font-size:16px;min-height:46px;outline:none}
-.search svg{width:18px;height:18px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 2px;scrollbar-width:none}
-.chips button{flex:none;min-height:40px;padding:4px 16px;border-radius:4px;border:1px solid rgba(198,165,104,.6);background:transparent;font-size:14px}
-.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--gold);color:var(--glow)}
-.mapbox{margin:12px 14px 0;aspect-ratio:5/4;position:relative;overflow:hidden;background:var(--noise),radial-gradient(circle at 70% 30%,#efe2c4,#dcc9a0);color:var(--green)}
-.mapbox{isolation:isolate}
-.illus-l{position:absolute;inset:0}
-#lmap{position:absolute;inset:0;z-index:1;background:#e6d8b8;font:14px/1.5 var(--ja)}
-.mapbox.illus #lmap{display:none}.mapbox.real .illus-l{display:none}
-.mapbox:not(.illus) .tag{display:none}
-#lmap .leaflet-tile-pane{filter:sepia(.35) saturate(.85) brightness(1.02)}
-.lpin{color:var(--wine);background:none;border:0}.lpin svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-#lmap .leaflet-popup-content-wrapper{border-radius:4px;border:1px solid var(--gold);background:var(--cream);color:var(--green)}
-#lmap .leaflet-popup-content a{color:var(--wine);font-weight:700;display:inline-block;padding:6px 0}
-#lmap a.leaflet-control-zoom-in,#lmap a.leaflet-control-zoom-out{width:36px;height:36px;line-height:36px;color:var(--green)}
-.dbody .ev{margin:0;font-size:16px;color:var(--green)}
-dl.info dd a{color:var(--wine);font-weight:700}
-.mapbox svg.land{position:absolute;inset:0;width:100%;height:100%}
-.mapbox .pinb{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;width:44px;height:44px;display:grid;place-items:end center;color:var(--wine)}
-.mapbox .pinb svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.mapbox .pinb.on{color:#b3313d;z-index:2}.mapbox .pinb.on svg{width:38px;height:38px}
-.mapbox .tag{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(24,56,45,.75)}
-.mapbox .rose{position:absolute;right:10px;top:10px;width:46px;height:46px;color:var(--wine)}
-.list{display:grid;gap:10px;padding:14px}
-.card{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px;background:rgba(20,35,46,.55);color:var(--cream);text-decoration:none}
-.card .photo{aspect-ratio:1}
-.card b{display:block;font-size:16px;line-height:1.35}
-.card small{display:block;font-size:13px;color:rgba(244,235,215,.7)}
-.card .sw{margin:6px 0 0}
-.fav{width:44px;height:44px;border:0;background:none;color:var(--gold);display:grid;place-items:center}
-.fav svg{width:24px;height:24px}
-.fav[aria-pressed=true]{color:#d9505e;--f:#d9505e}
-.empty{padding:26px 18px;text-align:center;color:rgba(244,235,215,.7);font-size:15px}
-</style>
 
-<style>
-/* detail */
-.dhero{position:relative;margin:0 0 0}
-.dhero .photo{aspect-ratio:4/3.4;border-radius:0}
-.dhero .iconbtn{position:absolute;top:14px;left:14px;z-index:2}
-.dbody{position:relative;margin:-38px 14px 0;padding:20px 18px 18px;background:var(--noise),var(--cream);color:var(--green);z-index:1}
-.dbody::after{border-color:rgba(116,46,54,.35)}
-.dbody .holly{position:absolute;width:64px;height:44px;right:-10px;top:-22px}
-.dbody h2{margin:0;font-size:24px;line-height:1.25}
-.dbody .loc{margin:2px 0 0;font-size:14px;color:var(--wine)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.acts button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(24,56,45,.4);background:transparent;color:var(--green);border-radius:4px;font-size:15px}
-.acts svg{width:20px;height:20px}
-.acts button[aria-pressed=true]{background:var(--green);color:var(--cream);--f:#d9505e;--c:var(--cream)}
-.acts .vis[aria-pressed=true]{--f:var(--gold);--c:var(--green)}
-.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:58px;border:1px solid var(--gold);outline:1px solid var(--wine);outline-offset:2px;border-radius:4px;background:var(--noise),linear-gradient(180deg,#8a3842,var(--wine));color:var(--glow);font-size:18px;font-weight:700;box-shadow:0 0 22px rgba(255,228,173,.35);text-decoration:none}
-.go svg{width:22px;height:22px}
-dl.info{display:grid;grid-template-columns:6.5em minmax(0,1fr);margin:18px 0 0;font-size:15px}
-dl.info dt,dl.info dd{margin:0;padding:9px 0;border-top:1px dashed rgba(116,46,54,.35)}
-dl.info dt{color:var(--wine)}
-dl.info dd.tbd{color:rgba(24,56,45,.6)}
-.dbody h4{margin:18px 0 6px;font-size:16px;display:flex;align-items:center;gap:6px}
-.dbody h4 svg{width:16px;height:16px;color:var(--wine)}
-.dbody p{margin:0;font-size:15px}
-.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.pal div{text-align:center;font-size:12px;font-family:var(--en)}
-.pal i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(24,56,45,.3);margin-bottom:4px;box-shadow:0 0 12px var(--g)}
-.recipe{display:flex;flex-wrap:wrap;gap:6px}
-.recipe span{font-size:13px;padding:3px 10px;border-radius:3px;background:rgba(24,56,45,.08);border:1px solid rgba(24,56,45,.2)}
-.dbody .sample{color:rgba(24,56,45,.65)}
-</style>
 
-<style>
-/* illumi */
-.il{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:40;background:var(--ilbg,#14232E);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none}
-.il.hide{cursor:none}
-.il canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.il .ui{transition:opacity .4s}
-.il.hide .ui{opacity:0;pointer-events:none}
-.il .head{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:10px}
-.il .head .iconbtn{background:rgba(10,20,26,.82)}
-.il .head div{padding:6px 14px;background:rgba(10,20,26,.82);border:1px solid rgba(198,165,104,.5);border-radius:4px}
-.il .head b{display:block;font-size:15px;line-height:1.3}
-.il .head .en{display:block;font-size:14px;color:var(--gold);line-height:1.2}
-.sheet{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 110px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--noise),rgba(15,38,30,.95)}
-@media (orientation:landscape) and (max-height:520px){.sheet{max-height:calc(100dvh - 24px);left:auto;right:max(12px,env(safe-area-inset-right));transform:none;width:min(400px,60vw);bottom:12px}}
-.sheet .lbl{font-size:13px;color:var(--gold);margin:0 0 6px}
-.sheet .row{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-.sheet .row button{flex:none;min-height:44px;padding:4px 14px;border-radius:4px;border:1px solid rgba(198,165,104,.5);background:rgba(244,235,215,.05);font-size:14px;display:flex;align-items:center;gap:6px}
-.sheet .row button[aria-pressed=true]{background:var(--wine);border-color:var(--gold);color:var(--glow)}
-.sheet .row i{width:28px;height:10px;border-radius:5px}
-.sl{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
-.sl input{width:100%;height:40px;accent-color:var(--gold)}
-.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.sbtns button{min-height:46px;border-radius:4px;border:1px solid var(--gold);background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
-.sbtns button.pri{background:var(--wine);color:var(--glow)}
-.sbtns svg{width:18px;height:18px}
-.il .head .thm{display:block;font-size:12px;color:rgba(244,235,215,.75)}
-.lrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.lrow .lbl{margin:0}
-.lrow .nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(198,165,104,.5);background:transparent;margin-inline-start:6px;display:inline-grid;place-items:center}
-.lrow .nav svg{width:18px;height:18px}
-.reset{width:100%;min-height:44px;margin:0 0 10px;border-radius:4px;border:1px dashed var(--gold);background:transparent;color:var(--glow);font-size:14px}
-.st{margin:8px 0 0;font-size:13px;color:rgba(244,235,215,.75);display:flex;gap:6px;align-items:baseline}
-.st::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:rgba(244,235,215,.35)}
-.st[data-s=on]::before{background:#7BE495;box-shadow:0 0 8px #7BE495}
-.st[data-s=unsupported]::before,.st[data-s=failed]::before{background:var(--gold)}
-.il .lvl{position:absolute;right:max(18px,env(safe-area-inset-right));top:50%;width:6px;height:38vh;transform:translateY(-50%);border-radius:3px;background:rgba(244,235,215,.16);opacity:0;transition:opacity .35s;pointer-events:none}
-.il .lvl.show{opacity:1}
-.il .lvl i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;background:var(--glow);box-shadow:0 0 12px var(--glow)}
-.il .slp{display:none;position:absolute;inset:0;place-content:center;justify-items:center;gap:14px;text-align:center;color:rgba(244,235,215,.7);font-size:14px}
-.il.asleep .slp{display:grid}.il.asleep .ui,.il.asleep .lvl{display:none}
-.il .slp button{min-height:48px;padding:0 22px;border-radius:4px;border:1px solid var(--gold);background:var(--wine);color:var(--glow);font-size:16px}
-.tip{text-align:center;font-size:12px;color:rgba(244,235,215,.6);margin:8px 0 0}
-</style>
 
-<style>
-/* collection */
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 14px 0;border:1px solid var(--gold);border-radius:4px;overflow:hidden}
-.seg button{min-height:46px;border:0;background:transparent;font-size:14px;line-height:1.3}
-.seg button+button{border-inline-start:1px solid rgba(198,165,104,.5)}
-.seg button[aria-pressed=true]{background:var(--wine);color:var(--glow)}
-.xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 14px}
-.xc{background:var(--noise),var(--cream);color:var(--green);padding:10px 10px 12px;border-color:var(--wine);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.xc::after{border-color:rgba(198,165,104,.8)}
-.xc:nth-child(even){transform:rotate(1.2deg)}.xc:nth-child(odd){transform:rotate(-1deg)}
-.xc .holly{position:absolute;width:44px;height:30px;right:-8px;top:-10px;z-index:1}
-.xc .photo{aspect-ratio:1;border:2px solid var(--gold)}
-.xc .en{display:block;text-align:center;font-size:14px;color:var(--wine);margin-top:6px;line-height:1.2}
-.xc b{display:block;text-align:center;font-size:14px;line-height:1.35;margin-top:2px}
-.cnt{margin:12px 16px 0;font-size:13px;color:rgba(244,235,215,.7)}
-.xc small{display:block;text-align:center;font-size:12px;color:rgba(24,56,45,.7)}
-.xc .ph{display:block}
-.xc .rm{position:absolute;left:-8px;top:-8px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:var(--wine);color:var(--glow);font-size:16px;line-height:1;padding:0}
-.xc .rm::before{content:"";position:absolute;inset:-6px}
-.xc a.lit{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;min-height:40px;border-radius:3px;background:var(--green);color:var(--glow);text-decoration:none;font-size:14px;position:relative;z-index:2}
-.xc a.lit svg{width:16px;height:16px}
-</style>
 
 <script>
 {
-const spots=[
- {id:'marunouchi',name:'丸の内イルミネーション',event:'丸の内イルミネーション 2026',pref:'東京都',region:'関東',area:'千代田区',lat:35.6795,lng:139.764,mx:73,my:46,presetId:'p1',address:'東京都千代田区 丸の内仲通り・行幸通りほか',startDate:'2026年11月12日',endDate:'2027年2月14日',lightingHours:'16:00〜23:00（12月は24:00まで延長予定）。行幸通りは11月27日〜12月25日の16:00〜24:00',admissionFee:'無料（街路での開催）',officialUrl:'https://www.marunouchi.com/lp/brightholiday2026/',imageUrl:null,checkedAt:'2026年12月13日',description:'並木道に連なる、やわらかなシャンパンゴールドの光。落ち着いた大人の冬の街並みをイメージした演出です。'},
- {id:'aonodokutsu',name:'青の洞窟 SHIBUYA',event:'青の洞窟 SHIBUYA 2026',pref:'東京都',region:'関東',area:'渋谷区',lat:35.6655,lng:139.6985,mx:69,my:52,presetId:'p2',address:'東京都渋谷区 渋谷公園通り〜代々木公園ケヤキ並木',startDate:'2026年12月11日',endDate:'2026年12月27日',lightingHours:'17:00〜22:00（雨天などで変更の場合あり）',admissionFee:'無料（並木道での開催）',officialUrl:'https://shibuya-aonodokutsu.jp/',imageUrl:null,checkedAt:'2026年12月13日',description:'足もとまで青に包まれる、深い海の底のような光。青から水色へゆっくり移ろう演出です。'},
- {id:'germanvillage',name:'東京ドイツ村',event:'ウインターイルミネーション 2026-2027',pref:'千葉県',region:'関東',area:'袖ケ浦市',lat:35.4035,lng:140.0333,mx:80,my:62,presetId:'p3',address:'千葉県袖ケ浦市永吉419',startDate:'2026年10月31日',endDate:'2027年4月4日',lightingHours:'日没〜20:00（最終入園19:30）',admissionFee:'大人1,500円・小人（4歳〜小学生）800円。駐車料金は別',officialUrl:'https://t-doitsumura.co.jp/',imageUrl:null,checkedAt:'2026年12月13日',description:'丘いっぱいに広がる色とりどりの光の絨毯。にぎやかで楽しい多色の光の玉で表現します。'},
- {id:'ebisu',name:'恵比寿ガーデンプレイス',event:'Baccarat ETERNAL LIGHTS',pref:'東京都',region:'関東',area:'渋谷区',lat:35.6424,lng:139.7137,mx:66,my:58,presetId:'p4',address:'東京都渋谷区恵比寿4-20 センター広場ほか',startDate:'2026年11月14日',endDate:'2027年1月11日',lightingHours:'バカラシャンデリアは11:00〜23:00。施設全体のイルミネーションは16:00〜23:00（2027年2月28日まで）',admissionFee:'無料',officialUrl:'https://gardenplace.jp/',imageUrl:null,checkedAt:'2026年12月13日',description:'ガラスのドームの下で、クリスタルのシャンデリアが金と白にきらめく。金色のツリーと、ばら色の石畳のぬくもりも重ねました。実際に訪れた写真から色を拾った演出です。'},
- {id:'ashikaga',name:'あしかがフラワーパーク',event:'光の花の庭 Flower Fantasy 2026-27',pref:'栃木県',region:'関東',area:'足利市',lat:36.3138,lng:139.5199,mx:62,my:30,presetId:'p5',address:'栃木県足利市迫間町607',startDate:'2026年10月17日',endDate:'2027年2月14日',lightingHours:'15:30〜20:30（土日祝は21:00まで）。11月上旬〜1月上旬は延長あり。点灯は16:30〜17:00頃。12月31日は休園',admissionFee:'夜の部 大人1,500円・子ども（4歳〜小学生）800円',officialUrl:'https://www.ashikaga.co.jp/flowerfantasy_special2026/jp',imageUrl:null,checkedAt:'2026年12月13日',description:'藤の花を思わせる、紫とピンクの静かなまたたき。光の花が咲いては消えていくような演出です。'},
- {id:'huistenbosch',name:'ハウステンボス',event:'ザ・スターライト・ミリオン',pref:'長崎県',region:'九州',area:'佐世保市',lat:33.0856,lng:129.7877,mx:18,my:74,presetId:'p6',address:'長崎県佐世保市ハウステンボス町1-1',startDate:'2026年11月6日',endDate:'2027年2月25日',lightingHours:'日没後に点灯。開園時間は日によって異なります',admissionFee:'1DAYパスポート 大人7,600円ほか（券種により異なる）',officialUrl:'https://www.huistenbosch.co.jp/',imageUrl:null,checkedAt:'2026年12月13日',description:'ヨーロッパの街並みを包む、青と紫と金の光。夜空に揺れるオーロラのような演出です。'}
-];
-const presets={
- p1:{id:'p1',name:'シャンパンゴールドの並木',description:'並木道に連なる、やわらかな金色の光の玉。',en:'Champagne Avenue',effectType:'bokeh',backgroundColor:'#14232E',palette:['#FFE4AD','#C6A568','#F4EBD7','#FFCF8A'],brightness:80,speed:40,density:1,particleSize:1.4,twinkleIntensity:.25},
- p2:{id:'p2',name:'青の海底',description:'青から水色へゆっくり移ろうグラデーション。',en:'Blue Grotto',effectType:'wave',backgroundColor:'#06142a',palette:['#1F5BFF','#3AA0FF','#6FD3FF','#BFE8FF'],brightness:75,speed:30,density:1.3,particleSize:1,twinkleIntensity:.5},
- p3:{id:'p3',name:'光の丘',description:'色とりどりの光の玉が丘いっぱいに漂う。',en:'Hill of Lights',effectType:'bokeh',backgroundColor:'#101826',palette:['#FF6B6B','#FFD27A','#7BE495','#6FB8FF','#C79BFF'],brightness:85,speed:55,density:1.4,particleSize:.9,twinkleIntensity:.5},
- p4:{id:'p4',name:'ガラスドームのシャンデリア',description:'シャンデリアの金と白のきらめきに、ばら色のぬくもりを重ねて。',en:'Chandelier Dome',effectType:'bokeh',backgroundColor:'#0f1d1c',palette:['#F2C46B','#FFE2A0','#FFF6E0','#C98A6E','#E8B04F'],brightness:85,speed:30,density:1.3,particleSize:1,twinkleIntensity:.6},
- p5:{id:'p5',name:'藤の花のまたたき',description:'紫とピンクの小さな光が静かにまたたく。',en:'Wisteria Twinkle',effectType:'star',backgroundColor:'#140f22',palette:['#B48CFF','#E39BD6','#FFC6E0','#8A6BE0'],brightness:70,speed:45,density:1.4,particleSize:.7,twinkleIntensity:.85},
- p6:{id:'p6',name:'運河のオーロラ',description:'青と紫と金がゆったり揺れるオーロラ。',en:'Canal Aurora',effectType:'aurora',backgroundColor:'#0b1226',palette:['#3A6BFF','#8A6BE0','#C6A568','#6FD3FF'],brightness:75,speed:25,density:.7,particleSize:1.8,twinkleIntensity:.2}
-};
-const lvD=d=>d<.8?'少なめ':d<1.2?'ふつう':'多め',lvS=s=>s<.8?'小さめ':s<1.2?'ふつう':s<1.6?'大きめ':'特大',lvT=t=>t<.35?'弱':t<.7?'中':'強';
-const effects=[['bokeh','光の玉'],['wave','グラデーション'],['star','星のまたたき'],['aurora','オーロラ'],['candle','キャンドル']];
-const themes={gold:['シャンパンゴールド',['#FFE4AD','#C6A568','#F4EBD7','#FFCF8A']],blue:['ブルー',['#1F5BFF','#3AA0FF','#6FD3FF','#BFE8FF']],classic:['クラシッククリスマス',['#B3313D','#2F7A55','#C6A568','#FFE4AD']],pink:['ピンク',['#FF9EC7','#FFC6E0','#E86BB0','#FFF0F6']],rainbow:['レインボー',['#FF6B6B','#FFD27A','#7BE495','#6FB8FF','#C79BFF']]};
-const S={fav:new Set(),visited:new Set(),favLights:[],pref:'すべて',q:'',col:'fav',il:{preset:'p1',spot:'marunouchi',effect:'bokeh',colors:presets.p1.palette,theme:null,br:80,sp:40,hide:false,eco:true,tm:0,lit:false}};
-/* ===== 保存（localStorage）。使えない環境でも普通に動くよう、失敗は無視する ===== */
-const KEY='illumination-collection:v1';
-const num=(v,a,b,f)=>typeof v==='number'&&v>=a&&v<=b?v:f;
-const hexes=a=>Array.isArray(a)?a.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).slice(0,8):[];
-const okSpot=id=>typeof id==='string'&&!!spots.find(s=>s.id===id);
-const okEffect=e=>effects.some(x=>x[0]===e);
-function load(){
- try{
-  const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||typeof d!=='object')return;
-  if(Array.isArray(d.favoriteSpotIds))S.fav=new Set(d.favoriteSpotIds.filter(okSpot));
-  if(Array.isArray(d.visitedSpotIds))S.visited=new Set(d.visitedSpotIds.filter(okSpot));
-  if(Array.isArray(d.favoriteLights))S.favLights=d.favoriteLights.filter(l=>l&&/^l[0-9a-z]+$/.test(l.id)&&presets[l.presetId]).map(l=>{const p=presets[l.presetId],pal=hexes(l.palette);return {id:l.id,presetId:l.presetId,spotId:okSpot(l.spotId)?l.spotId:null,effectType:okEffect(l.effectType)?l.effectType:p.effectType,palette:pal.length?pal:p.palette,theme:themes[l.theme]?l.theme:null,brightness:num(l.brightness,20,100,p.brightness),speed:num(l.speed,10,100,p.speed),savedAt:num(l.savedAt,0,1e14,0)}});
-  if(presets[d.selectedPresetId]){const p=presets[d.selectedPresetId],pal=hexes(d.palette);Object.assign(S.il,{eco:d.powerSave!==false,preset:d.selectedPresetId,spot:okSpot(d.selectedSpotId)?d.selectedSpotId:null,effect:okEffect(d.effectType)?d.effectType:p.effectType,colors:pal.length?pal:p.palette,theme:themes[d.theme]?d.theme:null,br:num(d.brightness,20,100,p.brightness),sp:num(d.speed,10,100,p.speed)})}
- }catch(e){}
-}
-function save(){
- try{const I=S.il;localStorage.setItem(KEY,JSON.stringify({powerSave:I.eco,selectedPresetId:I.preset,selectedSpotId:I.spot,brightness:I.br,speed:I.sp,effectType:I.effect,palette:I.colors,theme:I.theme,favoriteSpotIds:[...S.fav],visitedSpotIds:[...S.visited],favoriteLights:S.favLights}))}catch(e){}
-}
-load();
-const app=document.getElementById('app');
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const sp=id=>spots.find(s=>s.id===id);
-const photo=p=>{const c=p.palette,pts=[[22,30,34],[68,22,26],[45,58,40],[82,64,30],[12,72,24],[58,84,22],[34,14,18]];return `background:${pts.map(([x,y,r],i)=>`radial-gradient(circle at ${x}% ${y}%,${c[i%c.length]}cc 0,${c[i%c.length]}55 ${r*.35}%,transparent ${r}%)`).join(',')},radial-gradient(circle at 50% 120%,${c[0]}44,transparent 60%),${p.backgroundColor}`};
-const sw=c=>`<div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>`;
-const holly=c=>`<svg class="holly ${c||''}" aria-hidden="true"><use href="#holly"/></svg>`;
-const NOTE='<p class="sample">※ 開催情報は2026年12月13日時点の公開情報です。変更される場合があるので、お出かけ前に公式サイトでご確認ください。光の演出は各スポットをイメージしたオリジナルで、実際の照明の再現ではありません。</p>';
+  const spots = [
+    {
+      id: "marunouchi",
+      name: "丸の内イルミネーション",
+      event: "丸の内イルミネーション 2026",
+      pref: "東京都",
+      region: "関東",
+      area: "千代田区",
+      lat: 35.6795,
+      lng: 139.764,
+      mx: 73,
+      my: 46,
+      presetId: "p1",
+      address: "東京都千代田区 丸の内仲通り・行幸通りほか",
+      startDate: "2026年11月12日",
+      endDate: "2027年2月14日",
+      lightingHours:
+        "16:00〜23:00（12月は24:00まで延長予定）。行幸通りは11月27日〜12月25日の16:00〜24:00",
+      admissionFee: "無料（街路での開催）",
+      officialUrl: "https://www.marunouchi.com/lp/brightholiday2026/",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "並木道に連なる、やわらかなシャンパンゴールドの光。落ち着いた大人の冬の街並みをイメージした演出です。",
+    },
+    {
+      id: "aonodokutsu",
+      name: "青の洞窟 SHIBUYA",
+      event: "青の洞窟 SHIBUYA 2026",
+      pref: "東京都",
+      region: "関東",
+      area: "渋谷区",
+      lat: 35.6655,
+      lng: 139.6985,
+      mx: 69,
+      my: 52,
+      presetId: "p2",
+      address: "東京都渋谷区 渋谷公園通り〜代々木公園ケヤキ並木",
+      startDate: "2026年12月11日",
+      endDate: "2026年12月27日",
+      lightingHours: "17:00〜22:00（雨天などで変更の場合あり）",
+      admissionFee: "無料（並木道での開催）",
+      officialUrl: "https://shibuya-aonodokutsu.jp/",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "足もとまで青に包まれる、深い海の底のような光。青から水色へゆっくり移ろう演出です。",
+    },
+    {
+      id: "germanvillage",
+      name: "東京ドイツ村",
+      event: "ウインターイルミネーション 2026-2027",
+      pref: "千葉県",
+      region: "関東",
+      area: "袖ケ浦市",
+      lat: 35.4035,
+      lng: 140.0333,
+      mx: 80,
+      my: 62,
+      presetId: "p3",
+      address: "千葉県袖ケ浦市永吉419",
+      startDate: "2026年10月31日",
+      endDate: "2027年4月4日",
+      lightingHours: "日没〜20:00（最終入園19:30）",
+      admissionFee: "大人1,500円・小人（4歳〜小学生）800円。駐車料金は別",
+      officialUrl: "https://t-doitsumura.co.jp/",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "丘いっぱいに広がる色とりどりの光の絨毯。にぎやかで楽しい多色の光の玉で表現します。",
+    },
+    {
+      id: "ebisu",
+      name: "恵比寿ガーデンプレイス",
+      event: "Baccarat ETERNAL LIGHTS",
+      pref: "東京都",
+      region: "関東",
+      area: "渋谷区",
+      lat: 35.6424,
+      lng: 139.7137,
+      mx: 66,
+      my: 58,
+      presetId: "p4",
+      address: "東京都渋谷区恵比寿4-20 センター広場ほか",
+      startDate: "2026年11月14日",
+      endDate: "2027年1月11日",
+      lightingHours:
+        "バカラシャンデリアは11:00〜23:00。施設全体のイルミネーションは16:00〜23:00（2027年2月28日まで）",
+      admissionFee: "無料",
+      officialUrl: "https://gardenplace.jp/",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "ガラスのドームの下で、クリスタルのシャンデリアが金と白にきらめく。金色のツリーと、ばら色の石畳のぬくもりも重ねました。実際に訪れた写真から色を拾った演出です。",
+    },
+    {
+      id: "ashikaga",
+      name: "あしかがフラワーパーク",
+      event: "光の花の庭 Flower Fantasy 2026-27",
+      pref: "栃木県",
+      region: "関東",
+      area: "足利市",
+      lat: 36.3138,
+      lng: 139.5199,
+      mx: 62,
+      my: 30,
+      presetId: "p5",
+      address: "栃木県足利市迫間町607",
+      startDate: "2026年10月17日",
+      endDate: "2027年2月14日",
+      lightingHours:
+        "15:30〜20:30（土日祝は21:00まで）。11月上旬〜1月上旬は延長あり。点灯は16:30〜17:00頃。12月31日は休園",
+      admissionFee: "夜の部 大人1,500円・子ども（4歳〜小学生）800円",
+      officialUrl: "https://www.ashikaga.co.jp/flowerfantasy_special2026/jp",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "藤の花を思わせる、紫とピンクの静かなまたたき。光の花が咲いては消えていくような演出です。",
+    },
+    {
+      id: "huistenbosch",
+      name: "ハウステンボス",
+      event: "ザ・スターライト・ミリオン",
+      pref: "長崎県",
+      region: "九州",
+      area: "佐世保市",
+      lat: 33.0856,
+      lng: 129.7877,
+      mx: 18,
+      my: 74,
+      presetId: "p6",
+      address: "長崎県佐世保市ハウステンボス町1-1",
+      startDate: "2026年11月6日",
+      endDate: "2027年2月25日",
+      lightingHours: "日没後に点灯。開園時間は日によって異なります",
+      admissionFee: "1DAYパスポート 大人7,600円ほか（券種により異なる）",
+      officialUrl: "https://www.huistenbosch.co.jp/",
+      imageUrl: null,
+      checkedAt: "2026年12月13日",
+      description:
+        "ヨーロッパの街並みを包む、青と紫と金の光。夜空に揺れるオーロラのような演出です。",
+    },
+  ];
+  const presets = {
+    p1: {
+      id: "p1",
+      name: "シャンパンゴールドの並木",
+      description: "並木道に連なる、やわらかな金色の光の玉。",
+      en: "Champagne Avenue",
+      effectType: "bokeh",
+      backgroundColor: "#14232E",
+      palette: ["#FFE4AD", "#C6A568", "#F4EBD7", "#FFCF8A"],
+      brightness: 80,
+      speed: 40,
+      density: 1,
+      particleSize: 1.4,
+      twinkleIntensity: 0.25,
+    },
+    p2: {
+      id: "p2",
+      name: "青の海底",
+      description: "青から水色へゆっくり移ろうグラデーション。",
+      en: "Blue Grotto",
+      effectType: "wave",
+      backgroundColor: "#06142a",
+      palette: ["#1F5BFF", "#3AA0FF", "#6FD3FF", "#BFE8FF"],
+      brightness: 75,
+      speed: 30,
+      density: 1.3,
+      particleSize: 1,
+      twinkleIntensity: 0.5,
+    },
+    p3: {
+      id: "p3",
+      name: "光の丘",
+      description: "色とりどりの光の玉が丘いっぱいに漂う。",
+      en: "Hill of Lights",
+      effectType: "bokeh",
+      backgroundColor: "#101826",
+      palette: ["#FF6B6B", "#FFD27A", "#7BE495", "#6FB8FF", "#C79BFF"],
+      brightness: 85,
+      speed: 55,
+      density: 1.4,
+      particleSize: 0.9,
+      twinkleIntensity: 0.5,
+    },
+    p4: {
+      id: "p4",
+      name: "ガラスドームのシャンデリア",
+      description: "シャンデリアの金と白のきらめきに、ばら色のぬくもりを重ねて。",
+      en: "Chandelier Dome",
+      effectType: "bokeh",
+      backgroundColor: "#0f1d1c",
+      palette: ["#F2C46B", "#FFE2A0", "#FFF6E0", "#C98A6E", "#E8B04F"],
+      brightness: 85,
+      speed: 30,
+      density: 1.3,
+      particleSize: 1,
+      twinkleIntensity: 0.6,
+    },
+    p5: {
+      id: "p5",
+      name: "藤の花のまたたき",
+      description: "紫とピンクの小さな光が静かにまたたく。",
+      en: "Wisteria Twinkle",
+      effectType: "star",
+      backgroundColor: "#140f22",
+      palette: ["#B48CFF", "#E39BD6", "#FFC6E0", "#8A6BE0"],
+      brightness: 70,
+      speed: 45,
+      density: 1.4,
+      particleSize: 0.7,
+      twinkleIntensity: 0.85,
+    },
+    p6: {
+      id: "p6",
+      name: "運河のオーロラ",
+      description: "青と紫と金がゆったり揺れるオーロラ。",
+      en: "Canal Aurora",
+      effectType: "aurora",
+      backgroundColor: "#0b1226",
+      palette: ["#3A6BFF", "#8A6BE0", "#C6A568", "#6FD3FF"],
+      brightness: 75,
+      speed: 25,
+      density: 0.7,
+      particleSize: 1.8,
+      twinkleIntensity: 0.2,
+    },
+  };
+  const lvD = (d) => (d < 0.8 ? "少なめ" : d < 1.2 ? "ふつう" : "多め"),
+    lvS = (s) => (s < 0.8 ? "小さめ" : s < 1.2 ? "ふつう" : s < 1.6 ? "大きめ" : "特大"),
+    lvT = (t) => (t < 0.35 ? "弱" : t < 0.7 ? "中" : "強");
+  const effects = [
+    ["bokeh", "光の玉"],
+    ["wave", "グラデーション"],
+    ["star", "星のまたたき"],
+    ["aurora", "オーロラ"],
+    ["candle", "キャンドル"],
+  ];
+  const themes = {
+    gold: ["シャンパンゴールド", ["#FFE4AD", "#C6A568", "#F4EBD7", "#FFCF8A"]],
+    blue: ["ブルー", ["#1F5BFF", "#3AA0FF", "#6FD3FF", "#BFE8FF"]],
+    classic: ["クラシッククリスマス", ["#B3313D", "#2F7A55", "#C6A568", "#FFE4AD"]],
+    pink: ["ピンク", ["#FF9EC7", "#FFC6E0", "#E86BB0", "#FFF0F6"]],
+    rainbow: ["レインボー", ["#FF6B6B", "#FFD27A", "#7BE495", "#6FB8FF", "#C79BFF"]],
+  };
+  const S = {
+    fav: new Set(),
+    visited: new Set(),
+    favLights: [],
+    pref: "すべて",
+    q: "",
+    col: "fav",
+    il: {
+      preset: "p1",
+      spot: "marunouchi",
+      effect: "bokeh",
+      colors: presets.p1.palette,
+      theme: null,
+      br: 80,
+      sp: 40,
+      hide: false,
+      eco: true,
+      tm: 0,
+      lit: false,
+    },
+  };
+  /* ===== 保存（localStorage）。使えない環境でも普通に動くよう、失敗は無視する ===== */
+  const KEY = "illumination-collection:v1";
+  const num = (v, a, b, f) => (typeof v === "number" && v >= a && v <= b ? v : f);
+  const hexes = (a) =>
+    Array.isArray(a) ? a.filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 8) : [];
+  const okSpot = (id) => typeof id === "string" && !!spots.find((s) => s.id === id);
+  const okEffect = (e) => effects.some((x) => x[0] === e);
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!d || typeof d !== "object") return;
+      if (Array.isArray(d.favoriteSpotIds)) S.fav = new Set(d.favoriteSpotIds.filter(okSpot));
+      if (Array.isArray(d.visitedSpotIds)) S.visited = new Set(d.visitedSpotIds.filter(okSpot));
+      if (Array.isArray(d.favoriteLights))
+        S.favLights = d.favoriteLights
+          .filter((l) => l && /^l[0-9a-z]+$/.test(l.id) && presets[l.presetId])
+          .map((l) => {
+            const p = presets[l.presetId],
+              pal = hexes(l.palette);
+            return {
+              id: l.id,
+              presetId: l.presetId,
+              spotId: okSpot(l.spotId) ? l.spotId : null,
+              effectType: okEffect(l.effectType) ? l.effectType : p.effectType,
+              palette: pal.length ? pal : p.palette,
+              theme: themes[l.theme] ? l.theme : null,
+              brightness: num(l.brightness, 20, 100, p.brightness),
+              speed: num(l.speed, 10, 100, p.speed),
+              savedAt: num(l.savedAt, 0, 1e14, 0),
+            };
+          });
+      if (presets[d.selectedPresetId]) {
+        const p = presets[d.selectedPresetId],
+          pal = hexes(d.palette);
+        Object.assign(S.il, {
+          eco: d.powerSave !== false,
+          preset: d.selectedPresetId,
+          spot: okSpot(d.selectedSpotId) ? d.selectedSpotId : null,
+          effect: okEffect(d.effectType) ? d.effectType : p.effectType,
+          colors: pal.length ? pal : p.palette,
+          theme: themes[d.theme] ? d.theme : null,
+          br: num(d.brightness, 20, 100, p.brightness),
+          sp: num(d.speed, 10, 100, p.speed),
+        });
+      }
+    } catch {}
+  }
+  function save() {
+    try {
+      const I = S.il;
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({
+          powerSave: I.eco,
+          selectedPresetId: I.preset,
+          selectedSpotId: I.spot,
+          brightness: I.br,
+          speed: I.sp,
+          effectType: I.effect,
+          palette: I.colors,
+          theme: I.theme,
+          favoriteSpotIds: [...S.fav],
+          visitedSpotIds: [...S.visited],
+          favoriteLights: S.favLights,
+        }),
+      );
+    } catch {}
+  }
+  load();
+  const app = document.getElementById("app");
+  const esc = (s) =>
+    s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const sp = (id) => spots.find((s) => s.id === id);
+  const photo = (p) => {
+    const c = p.palette,
+      pts = [
+        [22, 30, 34],
+        [68, 22, 26],
+        [45, 58, 40],
+        [82, 64, 30],
+        [12, 72, 24],
+        [58, 84, 22],
+        [34, 14, 18],
+      ];
+    return `background:${pts.map(([x, y, r], i) => `radial-gradient(circle at ${x}% ${y}%,${c[i % c.length]}cc 0,${c[i % c.length]}55 ${r * 0.35}%,transparent ${r}%)`).join(",")},radial-gradient(circle at 50% 120%,${c[0]}44,transparent 60%),${p.backgroundColor}`;
+  };
+  const sw = (c) =>
+    `<div class="sw">${c.map((x) => `<i style="background:${x}"></i>`).join("")}</div>`;
+  const holly = (c) =>
+    `<svg class="holly ${c || ""}" aria-hidden="true"><use href="#holly"/></svg>`;
+  const NOTE =
+    '<p class="sample">※ 開催情報は2026年12月13日時点の公開情報です。変更される場合があるので、お出かけ前に公式サイトでご確認ください。光の演出は各スポットをイメージしたオリジナルで、実際の照明の再現ではありません。</p>';
 
-function home(){
- const lights=Array.from({length:22},(_,i)=>{const t=i/21,y=60+t*150,w=18+t*70,x=160+Math.sin(i*1.9)*w;return `<circle class="tw" style="animation-delay:${(i*.37)%3}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${['#FFE4AD','#C6A568','#D9505E','#FFE4AD'][i%4]}"/>`}).join('');
- const snow=Array.from({length:26},(_,i)=>`<circle cx="${(i*47)%320}" cy="${(i*71)%230}" r="${1+(i%3)*.6}" fill="#F4EBD7" opacity=".55"/>`).join('');
- return `
- <header class="hero frame">${holly('l')}${holly('r')}
+  function home() {
+    const lights = Array.from({ length: 22 }, (_, i) => {
+      const t = i / 21,
+        y = 60 + t * 150,
+        w = 18 + t * 70,
+        x = 160 + Math.sin(i * 1.9) * w;
+      return `<circle class="tw" style="animation-delay:${(i * 0.37) % 3}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${["#FFE4AD", "#C6A568", "#D9505E", "#FFE4AD"][i % 4]}"/>`;
+    }).join("");
+    const snow = Array.from(
+      { length: 26 },
+      (_, i) =>
+        `<circle cx="${(i * 47) % 320}" cy="${(i * 71) % 230}" r="${1 + (i % 3) * 0.6}" fill="#F4EBD7" opacity=".55"/>`,
+    ).join("");
+    return `
+ <header class="hero frame">${holly("l")}${holly("r")}
   <h1>Illumination<br>Collection</h1>
   <p class="ja">イルミネーションコレクション</p>
   <p class="copy">街のきらめきを、あなたの部屋へ。</p>
@@ -309,25 +1564,48 @@ function home(){
   </svg>
  </header>
  <div class="entries">
-  ${[['map','pin','光を探す','Find the Lights','イルミネーションマップ'],['illumi','candle','おうちに灯す','Light at Home','前回の光：'+((S.il.spot&&sp(S.il.spot)||{}).name||presets[S.il.preset].name)],['collection','holly','光を集める','My Collection','マイコレクション']].map(([h,ic,t,en,s])=>`
-  <a class="entry frame" href="#${h}"><span class="ic"><svg><use href="#${ic}"/></svg></span><span><span class="en">${en}</span><b>${t}</b><small>${s}</small></span><svg><use href="#arrow"/></svg></a>`).join('')}
+  ${[
+    ["map", "pin", "光を探す", "Find the Lights", "イルミネーションマップ"],
+    [
+      "illumi",
+      "candle",
+      "おうちに灯す",
+      "Light at Home",
+      "前回の光：" + (((S.il.spot && sp(S.il.spot)) || {}).name || presets[S.il.preset].name),
+    ],
+    ["collection", "holly", "光を集める", "My Collection", "マイコレクション"],
+  ]
+    .map(
+      ([h, ic, t, en, s]) => `
+  <a class="entry frame" href="#${h}"><span class="ic"><svg><use href="#${ic}"/></svg></span><span><span class="en">${en}</span><b>${t}</b><small>${s}</small></span><svg><use href="#arrow"/></svg></a>`,
+    )
+    .join("")}
  </div>
  <section class="sec">
   <h3><svg><use href="#bell"/></svg>今季のおすすめ<span class="en">Seasonal Picks</span></h3>
-  <div class="rail">${spots.map(s=>{const p=presets[s.presetId];return `<a class="frame" href="#spot-${s.id}"><div class="photo" style="${photo(p)}"></div><b>${s.name}</b><small>${s.pref}・${p.name}</small>${sw(p.palette)}</a>`}).join('')}</div>
+  <div class="rail">${spots
+    .map((s) => {
+      const p = presets[s.presetId];
+      return `<a class="frame" href="#spot-${s.id}"><div class="photo" style="${photo(p)}"></div><b>${s.name}</b><small>${s.pref}・${p.name}</small>${sw(p.palette)}</a>`;
+    })
+    .join("")}</div>
   ${NOTE}
  </section>`;
-}
+  }
 
-function map(){
- const prefs=['すべて',...new Set(spots.map(s=>s.region)),...new Set(spots.map(s=>s.pref))];
- return `
+  function map() {
+    const prefs = [
+      "すべて",
+      ...new Set(spots.map((s) => s.region)),
+      ...new Set(spots.map((s) => s.pref)),
+    ];
+    return `
  <div class="top"><a class="iconbtn" href="#home" aria-label="ホームへ戻る"><svg><use href="#back"/></svg></a><h2><span class="en">Find the Lights</span>光を探す</h2></div>
  <label class="search"><svg><use href="#star"/></svg><input id="q" type="search" placeholder="スポット名・地名で探す" value="${esc(S.q)}" aria-label="スポット名で探す"></label>
- <div class="chips" id="prefs">${prefs.map(p=>`<button data-p="${p}" aria-pressed="${S.pref===p}">${p}</button>`).join('')}</div>
- <div class="mapbox frame${mapFailed?' illus':''}" id="mapbox">
+ <div class="chips" id="prefs">${prefs.map((p) => `<button data-p="${p}" aria-pressed="${S.pref === p}">${p}</button>`).join("")}</div>
+ <div class="mapbox frame${mapFailed ? " illus" : ""}" id="mapbox">
   <div class="illus-l">
-  <svg class="land" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(24,56,45,.15)" stroke-width=".3">${[10,20,30,40,50,60,70].map(y=>`<path d="M0 ${y}h100"/>`).join('')}${[15,30,45,60,75,90].map(x=>`<path d="M${x} 0v80"/>`).join('')}</g><path d="M8 72c6-6 14-4 20-9s14-3 22-8 12-10 18-14 10-9 14-15 6-12 10-18" fill="none" stroke="rgba(116,46,54,.35)" stroke-width=".6" stroke-dasharray="1.5 1.5"/></svg>
+  <svg class="land" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(24,56,45,.15)" stroke-width=".3">${[10, 20, 30, 40, 50, 60, 70].map((y) => `<path d="M0 ${y}h100"/>`).join("")}${[15, 30, 45, 60, 75, 90].map((x) => `<path d="M${x} 0v80"/>`).join("")}</g><path d="M8 72c6-6 14-4 20-9s14-3 22-8 12-10 18-14 10-9 14-15 6-12 10-18" fill="none" stroke="rgba(116,46,54,.35)" stroke-width=".6" stroke-dasharray="1.5 1.5"/></svg>
   <svg class="rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
   <div id="pins"></div>
   <span class="tag">地図画像を読み込めない環境のため、イラスト地図で表示しています</span>
@@ -335,366 +1613,1068 @@ function map(){
   <div id="lmap" aria-label="イルミネーションスポットの地図"></div>
  </div>
  <div class="list" id="list"></div>`;
-}
-function filtered(){const q=S.q.toLowerCase();return spots.filter(s=>(S.pref==='すべて'||s.pref===S.pref||s.region===S.pref)&&(!q||[s.name,s.event,s.pref,s.area,s.address].join(' ').toLowerCase().includes(q)))}
-/* ===== 地図（Leaflet + OpenStreetMap）。地図画像が読めない環境ではイラスト地図に切り替える ===== */
-let LM=null,LMlayer=null,mapFailed=false;
-function mapOff(){if(LM){LM.remove();LM=null;LMlayer=null}}
-function useIllus(){mapFailed=true;mapOff();const b=document.getElementById('mapbox');if(b){b.classList.add('illus');drawPins(filtered())}}
-// Leaflet は地図を初めて開いたときに読み込む。integrity で、中身が改ざんされていないことを確かめる
-let leaflet=null;
-function loadLeaflet(){
- return leaflet||(leaflet=new Promise((ok,ng)=>{
-  const s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
-  s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='anonymous';
-  s.onload=ok;s.onerror=ng;setTimeout(ng,8000);document.head.append(s);
- }));
-}
-async function initMap(){
- mapOff();
- if(mapFailed){useIllus();return}
- const box=document.getElementById('lmap');
- try{await loadLeaflet()}catch(e){if(box.isConnected)useIllus();else mapFailed=true;return}
- if(!box.isConnected)return; // 読み込み中に別の画面へ移った
- const m=L.map('lmap',{scrollWheelZoom:false,zoomSnap:.5}).setView([35.7,139.7],6);LM=m;
- let loaded=0,errs=0;
- const fail=()=>{if(LM===m&&!loaded)useIllus()};
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})
-  .on('tileload',()=>{loaded++;document.getElementById('mapbox')?.classList.add('real')})
-  .on('tileerror',()=>{if(++errs>=2)fail()}).addTo(m);
- setTimeout(fail,5000);
- LMlayer=L.layerGroup().addTo(m);
- drawPins(filtered());
-}
-const pinIcon=()=>L.divIcon({className:'lpin',html:'<svg><use href="#pin"/></svg>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]});
-function drawPins(f){
- if(LM){
-  LMlayer.clearLayers();
-  f.forEach(s=>L.marker([s.lat,s.lng],{icon:pinIcon(),title:s.name,alt:s.name,keyboard:true}).bindPopup(`<b>${s.name}</b><br><small>${s.pref} ${s.area}</small><br><a href="#spot-${s.id}">詳しく見る</a>`).addTo(LMlayer));
-  if(f.length===1)LM.setView([f[0].lat,f[0].lng],13);else if(f.length)LM.fitBounds(f.map(s=>[s.lat,s.lng]),{padding:[36,36],maxZoom:12});
-  return;
- }
- const pins=document.getElementById('pins');if(pins)pins.innerHTML=f.map(s=>`<a class="pinb" href="#spot-${s.id}" style="left:${s.mx}%;top:${s.my*1.25}%" aria-label="${s.name}"><svg><use href="#pin"/></svg></a>`).join('');
-}
-function drawList(){
- const f=filtered();
- drawPins(f);
- document.getElementById('list').innerHTML=f.length?f.map(s=>{const p=presets[s.presetId];return `<a class="card frame" href="#spot-${s.id}"><div class="photo" style="${photo(p)}"></div><span><b>${s.name}</b><small>${s.pref} ${s.area}</small>${sw(p.palette)}</span><button class="fav" data-fav="${s.id}" aria-pressed="${S.fav.has(s.id)}" aria-label="お気に入り"><svg><use href="#heart"/></svg></button></a>`}).join(''):'<p class="empty">見つかりませんでした。別の言葉で探してみてください。</p>';
-}
+  }
+  function filtered() {
+    const q = S.q.toLowerCase();
+    return spots.filter(
+      (s) =>
+        (S.pref === "すべて" || s.pref === S.pref || s.region === S.pref) &&
+        (!q || [s.name, s.event, s.pref, s.area, s.address].join(" ").toLowerCase().includes(q)),
+    );
+  }
+  /* ===== 地図（Leaflet + OpenStreetMap）。地図画像が読めない環境ではイラスト地図に切り替える ===== */
+  let LM = null,
+    LMlayer = null,
+    mapFailed = false;
+  function mapOff() {
+    if (LM) {
+      LM.remove();
+      LM = null;
+      LMlayer = null;
+    }
+  }
+  function useIllus() {
+    mapFailed = true;
+    mapOff();
+    const b = document.getElementById("mapbox");
+    if (b) {
+      b.classList.add("illus");
+      drawPins(filtered());
+    }
+  }
+  // Leaflet は地図を初めて開いたときに読み込む。integrity で、中身が改ざんされていないことを確かめる
+  let leaflet = null;
+  function loadLeaflet() {
+    return (
+      leaflet ||
+      (leaflet = new Promise((ok, ng) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+        s.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+        s.crossOrigin = "anonymous";
+        s.onload = ok;
+        s.onerror = ng;
+        setTimeout(ng, 8000);
+        document.head.append(s);
+      }))
+    );
+  }
+  async function initMap() {
+    mapOff();
+    if (mapFailed) {
+      useIllus();
+      return;
+    }
+    const box = document.getElementById("lmap");
+    try {
+      await loadLeaflet();
+    } catch (e) {
+      if (box.isConnected) useIllus();
+      else mapFailed = true;
+      return;
+    }
+    if (!box.isConnected) return; // 読み込み中に別の画面へ移った
+    const m = L.map("lmap", { scrollWheelZoom: false, zoomSnap: 0.5 }).setView([35.7, 139.7], 6);
+    LM = m;
+    let loaded = 0,
+      errs = 0;
+    const fail = () => {
+      if (LM === m && !loaded) useIllus();
+    };
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    })
+      .on("tileload", () => {
+        loaded++;
+        document.getElementById("mapbox")?.classList.add("real");
+      })
+      .on("tileerror", () => {
+        if (++errs >= 2) fail();
+      })
+      .addTo(m);
+    setTimeout(fail, 5000);
+    LMlayer = L.layerGroup().addTo(m);
+    drawPins(filtered());
+  }
+  const pinIcon = () =>
+    L.divIcon({
+      className: "lpin",
+      html: '<svg><use href="#pin"/></svg>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 34],
+      popupAnchor: [0, -30],
+    });
+  function drawPins(f) {
+    if (LM) {
+      LMlayer.clearLayers();
+      f.forEach((s) =>
+        L.marker([s.lat, s.lng], { icon: pinIcon(), title: s.name, alt: s.name, keyboard: true })
+          .bindPopup(
+            `<b>${s.name}</b><br><small>${s.pref} ${s.area}</small><br><a href="#spot-${s.id}">詳しく見る</a>`,
+          )
+          .addTo(LMlayer),
+      );
+      if (f.length === 1) LM.setView([f[0].lat, f[0].lng], 13);
+      else if (f.length)
+        LM.fitBounds(
+          f.map((s) => [s.lat, s.lng]),
+          { padding: [36, 36], maxZoom: 12 },
+        );
+      return;
+    }
+    const pins = document.getElementById("pins");
+    if (pins)
+      pins.innerHTML = f
+        .map(
+          (s) =>
+            `<a class="pinb" href="#spot-${s.id}" style="left:${s.mx}%;top:${s.my * 1.25}%" aria-label="${s.name}"><svg><use href="#pin"/></svg></a>`,
+        )
+        .join("");
+  }
+  function drawList() {
+    const f = filtered();
+    drawPins(f);
+    document.getElementById("list").innerHTML = f.length
+      ? f
+          .map((s) => {
+            const p = presets[s.presetId];
+            return `<a class="card frame" href="#spot-${s.id}"><div class="photo" style="${photo(p)}"></div><span><b>${s.name}</b><small>${s.pref} ${s.area}</small>${sw(p.palette)}</span><button class="fav" data-fav="${s.id}" aria-pressed="${S.fav.has(s.id)}" aria-label="お気に入り"><svg><use href="#heart"/></svg></button></a>`;
+          })
+          .join("")
+      : '<p class="empty">見つかりませんでした。別の言葉で探してみてください。</p>';
+  }
 
-function detail(id){
- const s=sp(id);if(!s)return home();
- const p=presets[s.presetId];
- return `
+  function detail(id) {
+    const s = sp(id);
+    if (!s) return home();
+    const p = presets[s.presetId];
+    return `
  <div class="dhero"><a class="iconbtn" href="#map" aria-label="一覧へ戻る"><svg><use href="#back"/></svg></a><div class="photo" style="${photo(p)}"></div></div>
  <article class="dbody frame">${holly()}
   <h2>${s.name}</h2>
-  <p class="loc">${s.pref} ${s.area}</p>${s.event?`<p class="ev en">${s.event}</p>`:''}
+  <p class="loc">${s.pref} ${s.area}</p>${s.event ? `<p class="ev en">${s.event}</p>` : ""}
   <div class="acts">
    <button data-fav="${s.id}" aria-pressed="${S.fav.has(s.id)}"><svg><use href="#heart"/></svg>お気に入り</button>
    <button class="vis" data-vis="${s.id}" aria-pressed="${S.visited.has(s.id)}"><svg><use href="#check"/></svg>行った</button>
   </div>
   <a class="go" href="#illumi-${s.id}"><svg><use href="#candle"/></svg>この光をおうちで楽しむ</a>
-  <dl class="info">${[['所在地',s.address,`${s.pref} ${s.area}（番地は未登録）`],['開催期間',s.startDate&&s.endDate?`${s.startDate}〜${s.endDate}`:null,'確認中'],['点灯時間',s.lightingHours,'確認中'],['入場料金',s.admissionFee,'確認中'],['公式サイト',s.officialUrl?`<a href="${s.officialUrl}" rel="noopener">公式サイトを開く</a>`:null,'登録準備中'],['情報確認日',s.checkedAt,'未確認']].map(([k,v,f])=>`<dt>${k}</dt><dd${v?'':' class="tbd"'}>${v||f}</dd>`).join('')}</dl>
+  <dl class="info">${[
+    ["所在地", s.address, `${s.pref} ${s.area}（番地は未登録）`],
+    ["開催期間", s.startDate && s.endDate ? `${s.startDate}〜${s.endDate}` : null, "確認中"],
+    ["点灯時間", s.lightingHours, "確認中"],
+    ["入場料金", s.admissionFee, "確認中"],
+    [
+      "公式サイト",
+      s.officialUrl ? `<a href="${s.officialUrl}" rel="noopener">公式サイトを開く</a>` : null,
+      "登録準備中",
+    ],
+    ["情報確認日", s.checkedAt, "未確認"],
+  ]
+    .map(([k, v, f]) => `<dt>${k}</dt><dd${v ? "" : ' class="tbd"'}>${v || f}</dd>`)
+    .join("")}</dl>
   <h4><svg><use href="#star"/></svg>光の特徴</h4><p>${s.description}</p>
   <h4><svg><use href="#star"/></svg>光のカラーパレット</h4>
-  <div class="pal">${p.palette.map(c=>`<div><i style="background:${c};--g:${c}88"></i>${c}</div>`).join('')}</div>
+  <div class="pal">${p.palette.map((c) => `<div><i style="background:${c};--g:${c}88"></i>${c}</div>`).join("")}</div>
   <h4><svg><use href="#candle"/></svg>光のレシピ「${p.name}」</h4>
-  <div class="recipe">${[['エフェクト',effects.find(e=>e[0]===p.effectType)[1]],['明るさ',p.brightness],['速さ',p.speed],['密度',lvD(p.density)],['大きさ',lvS(p.particleSize)],['またたき',lvT(p.twinkleIntensity)]].map(([k,v])=>`<span>${k}：${v}</span>`).join('')}</div>
+  <div class="recipe">${[
+    ["エフェクト", effects.find((e) => e[0] === p.effectType)[1]],
+    ["明るさ", p.brightness],
+    ["速さ", p.speed],
+    ["密度", lvD(p.density)],
+    ["大きさ", lvS(p.particleSize)],
+    ["またたき", lvT(p.twinkleIntensity)],
+  ]
+    .map(([k, v]) => `<span>${k}：${v}</span>`)
+    .join("")}</div>
   ${NOTE}
  </article>`;
-}
+  }
 
-/* スポットIDかプリセットIDを受け取り、そのレシピをおうちイルミに適用する */
-function applyRecipe(pid,spotId){
- const p=presets[pid];
- Object.assign(S.il,{preset:pid,spot:spotId||(spots.find(x=>x.presetId===pid)||{}).id||null,effect:p.effectType,colors:p.palette,theme:null,br:p.brightness,sp:p.speed,hide:S.il.keep?S.il.hide:false});
- S.il.keep=false;
-}
-function applyArg(arg){
- const s0=arg&&sp(arg);
- if(s0)applyRecipe(s0.presetId,s0.id);else if(arg&&presets[arg])applyRecipe(arg);
- else if(arg&&arg.startsWith('light-')){const l=S.favLights.find(x=>x.id===arg.slice(6));if(l){applyRecipe(l.presetId,l.spotId);Object.assign(S.il,{effect:l.effectType,colors:l.palette,theme:l.theme,br:l.brightness,sp:l.speed})}}
-}
-/* おうちイルミ画面。操作のたびに作り直さず、syncIl() で表示だけ更新する */
-function illumi(arg){
- applyArg(arg);
- const I=S.il;
- return `
- <div class="il ${I.hide?'hide':''}" id="il">
+  /* スポットIDかプリセットIDを受け取り、そのレシピをおうちイルミに適用する */
+  function applyRecipe(pid, spotId) {
+    const p = presets[pid];
+    Object.assign(S.il, {
+      preset: pid,
+      spot: spotId || (spots.find((x) => x.presetId === pid) || {}).id || null,
+      effect: p.effectType,
+      colors: p.palette,
+      theme: null,
+      br: p.brightness,
+      sp: p.speed,
+      hide: S.il.keep ? S.il.hide : false,
+    });
+    S.il.keep = false;
+  }
+  function applyArg(arg) {
+    const s0 = arg && sp(arg);
+    if (s0) applyRecipe(s0.presetId, s0.id);
+    else if (arg && presets[arg]) applyRecipe(arg);
+    else if (arg && arg.startsWith("light-")) {
+      const l = S.favLights.find((x) => x.id === arg.slice(6));
+      if (l) {
+        applyRecipe(l.presetId, l.spotId);
+        Object.assign(S.il, {
+          effect: l.effectType,
+          colors: l.palette,
+          theme: l.theme,
+          br: l.brightness,
+          sp: l.speed,
+        });
+      }
+    }
+  }
+  /* おうちイルミ画面。操作のたびに作り直さず、syncIl() で表示だけ更新する */
+  function illumi(arg) {
+    applyArg(arg);
+    const I = S.il;
+    return `
+ <div class="il ${I.hide ? "hide" : ""}" id="il">
   <canvas id="ilc" aria-label="光のアニメーション"></canvas>
   <div class="lvl" id="lvl" aria-hidden="true"><i></i></div>
   <div class="slp"><p>おやすみタイマーで消灯しました</p><button id="relit">もう一度灯す</button></div>
   <div class="ui head"><a class="iconbtn" id="ilback" href="#home" aria-label="閉じる"><svg><use href="#back"/></svg></a><div><span class="en" id="ilen"></span><b id="ilname"></b><small class="thm" id="ilthm"></small></div></div>
   <div class="ui sheet frame" id="sheet">
    <div class="lrow"><p class="lbl">スポットの光</p><span><button class="nav" data-step="-1" aria-label="前のスポットの光"><svg><use href="#back"/></svg></button><button class="nav" data-step="1" aria-label="次のスポットの光"><svg><use href="#arrow"/></svg></button></span></div>
-   <div class="row" id="ps">${spots.map(s=>{const v=presets[s.presetId];return `<button data-go="${s.id}"><i style="background:linear-gradient(90deg,${v.palette.join(',')})"></i>${s.name}</button>`}).join('')}</div>
+   <div class="row" id="ps">${spots
+     .map((s) => {
+       const v = presets[s.presetId];
+       return `<button data-go="${s.id}"><i style="background:linear-gradient(90deg,${v.palette.join(",")})"></i>${s.name}</button>`;
+     })
+     .join("")}</div>
    <button class="reset" id="rst" data-reset="1" hidden></button>
    <p class="lbl">エフェクト</p>
-   <div class="row">${effects.map(([k,n])=>`<button data-ef="${k}">${n}</button>`).join('')}</div>
+   <div class="row">${effects.map(([k, n]) => `<button data-ef="${k}">${n}</button>`).join("")}</div>
    <p class="lbl">カラーテーマ</p>
-   <div class="row">${Object.entries(themes).map(([k,[n,cs]])=>`<button data-th="${k}"><i style="background:linear-gradient(90deg,${cs.join(',')})"></i>${n}</button>`).join('')}</div>
+   <div class="row">${Object.entries(themes)
+     .map(
+       ([k, [n, cs]]) =>
+         `<button data-th="${k}"><i style="background:linear-gradient(90deg,${cs.join(",")})"></i>${n}</button>`,
+     )
+     .join("")}</div>
    <label class="sl">明るさ<input id="br" type="range" min="20" max="100"></label>
    <label class="sl">速さ<input id="spd" type="range" min="10" max="100"></label>
    <p class="lbl">省電力・おやすみタイマー</p>
-   <div class="row"><button id="eco" data-eco="1">省電力モード</button>${[[0,'タイマーなし'],[15,'15分'],[30,'30分'],[60,'60分']].map(([m,n])=>`<button data-tm="${m}">${n}</button>`).join('')}</div>
+   <div class="row"><button id="eco" data-eco="1">省電力モード</button>${[
+     [0, "タイマーなし"],
+     [15, "15分"],
+     [30, "30分"],
+     [60, "60分"],
+   ]
+     .map(([m, n]) => `<button data-tm="${m}">${n}</button>`)
+     .join("")}</div>
    <p class="st" id="wkst"></p>
    <div class="sbtns"><button id="favl"></button><button class="pri" id="fs"><svg><use href="#star"/></svg><span>全画面で灯す</span></button></div>
    <p class="tip" id="tip"></p>
   </div>
  </div>`;
-}
-function syncIl(){
- const q=id=>document.getElementById(id),il=q('il');if(!il)return;
- const I=S.il,p=presets[I.preset],spot=I.spot&&sp(I.spot);
- il.style.setProperty('--ilbg',p.backgroundColor);il.classList.toggle('hide',I.hide);
- q('ilback').href=spot?'#spot-'+spot.id:'#home';q('ilback').setAttribute('aria-label',spot?'スポットの詳細へ戻る':'閉じる');
- q('ilen').textContent=p.en;q('ilname').textContent=spot?spot.name:p.name;q('ilthm').textContent=I.theme?'カラーテーマ：'+themes[I.theme][0]:'';
- const press=(sel,f)=>il.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
- press('[data-go]',d=>d.go===I.spot);press('[data-ef]',d=>d.ef===I.effect);press('[data-th]',d=>d.th===I.theme);press('[data-tm]',d=>+d.tm===I.tm);press('[data-eco]',()=>I.eco);
- const changed=I.theme||I.effect!==p.effectType||I.br!==p.brightness||I.sp!==p.speed;
- q('rst').hidden=!changed;q('rst').textContent=`「${p.name}」のレシピに戻す`;
- q('br').value=I.br;q('spd').value=I.sp;
- q('favl').innerHTML='<svg><use href="#heart"/></svg>この光を保存';
- q('tip').textContent=(P.fsOK?'':'iPhoneは「ホーム画面に追加」して開くと、全画面で使えます。')+'光をタップでメニューの表示切替・左右スワイプでスポット切替・上下スワイプで明るさ調整';
- const row=q('ps'),on=row.querySelector('[aria-pressed=true]');if(on)row.scrollLeft=on.offsetLeft-row.offsetLeft-12;
- P.status();P.fsLabel();E.set();save();
-}
+  }
+  function syncIl() {
+    const q = (id) => document.getElementById(id),
+      il = q("il");
+    if (!il) return;
+    const I = S.il,
+      p = presets[I.preset],
+      spot = I.spot && sp(I.spot);
+    il.style.setProperty("--ilbg", p.backgroundColor);
+    il.classList.toggle("hide", I.hide);
+    q("ilback").href = spot ? "#spot-" + spot.id : "#home";
+    q("ilback").setAttribute("aria-label", spot ? "スポットの詳細へ戻る" : "閉じる");
+    q("ilen").textContent = p.en;
+    q("ilname").textContent = spot ? spot.name : p.name;
+    q("ilthm").textContent = I.theme ? "カラーテーマ：" + themes[I.theme][0] : "";
+    const press = (sel, f) =>
+      il.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", f(b.dataset)));
+    press("[data-go]", (d) => d.go === I.spot);
+    press("[data-ef]", (d) => d.ef === I.effect);
+    press("[data-th]", (d) => d.th === I.theme);
+    press("[data-tm]", (d) => +d.tm === I.tm);
+    press("[data-eco]", () => I.eco);
+    const changed =
+      I.theme || I.effect !== p.effectType || I.br !== p.brightness || I.sp !== p.speed;
+    q("rst").hidden = !changed;
+    q("rst").textContent = `「${p.name}」のレシピに戻す`;
+    q("br").value = I.br;
+    q("spd").value = I.sp;
+    q("favl").innerHTML = '<svg><use href="#heart"/></svg>この光を保存';
+    q("tip").textContent =
+      (P.fsOK ? "" : "iPhoneは「ホーム画面に追加」して開くと、全画面で使えます。") +
+      "光をタップでメニューの表示切替・左右スワイプでスポット切替・上下スワイプで明るさ調整";
+    const row = q("ps"),
+      on = row.querySelector("[aria-pressed=true]");
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 12;
+    P.status();
+    P.fsLabel();
+    E.set();
+    save();
+  }
 
-function collection(){
- const tabs=[['fav','お気に入り'],['visited','行った場所'],['lights','保存した光']];
- const efN=k=>effects.find(e=>e[0]===k)[1];
- const items=S.col==='lights'?S.favLights.map(l=>{const p=presets[l.presetId],s=l.spotId&&sp(l.spotId);return {p:{...p,palette:l.palette},t:s?s.name:p.name,en:p.en,sub:efN(l.effectType)+(l.theme?'・'+themes[l.theme][0]:''),href:'#illumi-light-'+l.id,rm:'lights:'+l.id}})
-  :[...(S.col==='fav'?S.fav:S.visited)].map(id=>{const s=sp(id),p=presets[s.presetId];return {p,t:s.name,en:p.en,sub:s.pref,href:'#illumi-'+s.id,rm:S.col+':'+id,more:'#spot-'+s.id}});
- const emp={fav:'お気に入りの場所はまだありません。<br>スポットの♡を押すとここに集まります。',visited:'訪問済みの場所はまだありません。<br>行ったスポットの詳細画面で「行った」を押してみましょう。',lights:'保存した光はまだありません。<br>おうちイルミの「この光を保存」で集められます。'}[S.col];
- return `
+  function collection() {
+    const tabs = [
+      ["fav", "お気に入り"],
+      ["visited", "行った場所"],
+      ["lights", "保存した光"],
+    ];
+    const efN = (k) => effects.find((e) => e[0] === k)[1];
+    const items =
+      S.col === "lights"
+        ? S.favLights.map((l) => {
+            const p = presets[l.presetId],
+              s = l.spotId && sp(l.spotId);
+            return {
+              p: { ...p, palette: l.palette },
+              t: s ? s.name : p.name,
+              en: p.en,
+              sub: efN(l.effectType) + (l.theme ? "・" + themes[l.theme][0] : ""),
+              href: "#illumi-light-" + l.id,
+              rm: "lights:" + l.id,
+            };
+          })
+        : [...(S.col === "fav" ? S.fav : S.visited)].map((id) => {
+            const s = sp(id),
+              p = presets[s.presetId];
+            return {
+              p,
+              t: s.name,
+              en: p.en,
+              sub: s.pref,
+              href: "#illumi-" + s.id,
+              rm: S.col + ":" + id,
+              more: "#spot-" + s.id,
+            };
+          });
+    const emp = {
+      fav: "お気に入りの場所はまだありません。<br>スポットの♡を押すとここに集まります。",
+      visited:
+        "訪問済みの場所はまだありません。<br>行ったスポットの詳細画面で「行った」を押してみましょう。",
+      lights: "保存した光はまだありません。<br>おうちイルミの「この光を保存」で集められます。",
+    }[S.col];
+    return `
  <div class="top"><a class="iconbtn" href="#home" aria-label="ホームへ戻る"><svg><use href="#back"/></svg></a><h2><span class="en">My Collection</span>光を集める</h2></div>
- <div class="seg" id="seg">${tabs.map(([k,n])=>`<button data-col="${k}" aria-pressed="${S.col===k}">${n}</button>`).join('')}</div>
- ${items.length?`<p class="cnt">${items.length}枚のカード</p><div class="xgrid">${items.map(x=>`<div class="xc frame">${holly()}<button class="rm" data-rm="${x.rm}" aria-label="「${x.t}」をコレクションから外す">×</button>${x.more?`<a class="ph" href="${x.more}" aria-label="${x.t}の詳細">`:'<div class="ph">'}<div class="photo" style="${photo(x.p)}"></div>${x.more?'</a>':'</div>'}<span class="en">${x.en}</span><b>${x.t}</b><small>${x.sub}</small><a class="lit" href="${x.href}"><svg><use href="#candle"/></svg>灯す</a></div>`).join('')}</div>`:`<p class="empty">${emp}</p>`}
+ <div class="seg" id="seg">${tabs.map(([k, n]) => `<button data-col="${k}" aria-pressed="${S.col === k}">${n}</button>`).join("")}</div>
+ ${items.length ? `<p class="cnt">${items.length}枚のカード</p><div class="xgrid">${items.map((x) => `<div class="xc frame">${holly()}<button class="rm" data-rm="${x.rm}" aria-label="「${x.t}」をコレクションから外す">×</button>${x.more ? `<a class="ph" href="${x.more}" aria-label="${x.t}の詳細">` : '<div class="ph">'}<div class="photo" style="${photo(x.p)}"></div>${x.more ? "</a>" : "</div>"}<span class="en">${x.en}</span><b>${x.t}</b><small>${x.sub}</small><a class="lit" href="${x.href}"><svg><use href="#candle"/></svg>灯す</a></div>`).join("")}</div>` : `<p class="empty">${emp}</p>`}
  <div style="padding:0 14px">${NOTE}</div>`;
-}
+  }
 
-/* ===== 光の描画エンジン（全スポット共通。光のレシピを渡して表現を変える） =====
+  /* ===== 光の描画エンジン（全スポット共通。光のレシピを渡して表現を変える） =====
    省電力の工夫：
    - ぼかした光は低い解像度で描いて拡大する（見た目はほぼ同じで、描くピクセル数が大幅に減る）
    - 省電力モードでは30fps、通常は60fps、動きを減らす設定の端末では24fpsに抑える
    - 光の画像は色ごとに一度だけ作って使い回し、毎フレーム新しいオブジェクトを作らない
    - 画面が見えていないときは描画を止める */
-const E=(()=>{
- let cv=null,cx=null,W=0,H=0,sc=1,raf=0,last=0,lastDraw=0,t=0,on=false,rec=null,key='',spr=[],strip=null,drawn=0;
- let dim=1,fFrom=1,fTo=1,fStart=0,fDur=0,fCb=null;
- const ps=[];const cache=new Map();
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
- function sprite(col,kind){
-  const k=col+kind;if(cache.has(k))return cache.get(k);
-  const s=document.createElement('canvas');s.width=s.height=128;
-  const g=s.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
-  if(kind==='star'){gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,rgba(col,1));gr.addColorStop(.22,rgba(col,.35));gr.addColorStop(1,rgba(col,0))}
-  else if(kind==='soft'){gr.addColorStop(0,rgba(col,.8));gr.addColorStop(.45,rgba(col,.35));gr.addColorStop(1,rgba(col,0))}
-  else{gr.addColorStop(0,rgba(col,.95));gr.addColorStop(.6,rgba(col,.75));gr.addColorStop(.82,rgba(col,.22));gr.addColorStop(1,rgba(col,0))}
-  g.fillStyle=gr;g.fillRect(0,0,128,128);cache.set(k,s);return s;
- }
- function makeStrip(c){
-  const s=document.createElement('canvas');s.width=512;s.height=1;
-  const g=s.getContext('2d'),gr=g.createLinearGradient(0,0,512,0),k=c.length;
-  for(let i=0;i<=k*2;i++)gr.addColorStop(i/(k*2),c[i%k]);
-  g.fillStyle=gr;g.fillRect(0,0,512,1);return s;
- }
- const R=(a,b)=>a+Math.random()*(b-a);
- // エフェクトごとの描画解像度（CSSピクセルに対する倍率）
- function scaleFor(){
-  const d=Math.min(window.devicePixelRatio||1,2),eco=S.il.eco;
-  return {star:eco?Math.min(d,1.25):d,bokeh:eco?.6:Math.min(d,1),wave:eco?.3:.5,aurora:eco?.3:.5,candle:eco?.3:.5}[rec.effect];
- }
- const fps=()=>reduce.matches?24:S.il.eco?30:60;
- function build(){
-  if(!rec||!W)return;
-  const c=rec.palette,kind=rec.effect==='star'?'star':rec.effect==='aurora'||rec.effect==='candle'?'soft':'bokeh';
-  spr=c.map(x=>sprite(x,kind));
-  strip=rec.effect==='wave'?makeStrip(c):null;
-  const area=Math.min(2.5,Math.max(.6,W*H/(390*844))),u=Math.min(W,H)/390;
-  const base={bokeh:26,wave:10,star:140,aurora:6,candle:0}[rec.effect];
-  const n=Math.round(base*rec.density*(rec.effect==='aurora'?1:area)*(S.il.eco&&rec.effect==='star'?.75:1));
-  ps.length=n;
-  for(let i=0;i<n;i++){
-   const p=ps[i]||(ps[i]={});
-   p.x=R(0,W);p.y=R(0,H);p.x0=p.x;p.y0=p.y;p.ci=i%c.length;p.ph=R(0,6.283);p.v=R(.5,1.3);p.dx=R(-6,6);
-   p.r=rec.effect==='star'?R(5,13)*rec.size:rec.effect==='aurora'?Math.max(W,H)*R(.4,.65)*rec.size/1.5:R(22,64)*rec.size*u*(rec.effect==='wave'?.8:1);
-  }
- }
- function size(){
-  if(!cv||!rec)return;
-  W=innerWidth;H=innerHeight;sc=scaleFor();
-  cv.width=Math.max(1,Math.round(W*sc));cv.height=Math.max(1,Math.round(H*sc));
-  cx.setTransform(sc,0,0,sc,0,0);cx.imageSmoothingEnabled=true;build();
- }
- function frame(now){
-  if(!on)return;
-  raf=requestAnimationFrame(frame);
-  if(now-lastDraw<1000/fps()-2)return; // フレームを間引いて描画回数を抑える
-  lastDraw=now;
-  const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(fDur){const k=Math.min(1,(now-fStart)/fDur);dim=fFrom+(fTo-fFrom)*k;if(k>=1){fDur=0;const cb=fCb;fCb=null;cb&&cb()}}
-  const spd=S.il.sp/50*(reduce.matches?.6:1),B=S.il.br/100*dim,tw=rec.twinkle;t+=dt*spd;
-  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=rec.bg;cx.fillRect(0,0,W,H);
-  if(dim<1){cx.globalAlpha=1-dim;cx.fillStyle='#000';cx.fillRect(0,0,W,H)}
-  if(rec.effect==='wave'){cx.globalAlpha=B*.9;cx.drawImage(strip,(t*14)%256,0,256,1,0,0,W,H)}
-  if(rec.effect==='candle'){
-   // ゆっくりした揺らぎだけを重ねて、速い点滅にならないようにする
-   const f=.86+.06*Math.sin(t*2.1)+.04*Math.sin(t*3.3+1.3)+.03*Math.sin(t*5.1+.4)*tw,big=Math.max(W,H)*1.7;
-   cx.globalCompositeOperation='lighter';
-   cx.globalAlpha=B*f;cx.drawImage(spr[0],W/2-big/2,H*.72-big/2,big,big);
-   cx.globalAlpha=B*f*.6;cx.drawImage(spr[1%spr.length],W/2-big*.3,H*.72-big*.3,big*.6,big*.6);
-  }else{
-   cx.globalCompositeOperation='lighter';
-   for(let i=0;i<ps.length;i++){
-    const p=ps[i];let a,x=p.x,y=p.y;
-    p.ph+=dt*spd*p.v*(rec.effect==='star'?1.1:.6);
-    if(rec.effect==='star'){const s=(Math.sin(p.ph)+1)/2;a=B*((1-tw)*.55+tw*s*s)}
-    else if(rec.effect==='aurora'){x=p.x0+Math.sin(t*.12*p.v+p.ph)*W*.28;y=p.y0+Math.sin(t*.09+p.ph)*H*.14;a=B*.55}
-    else{
-     p.y-=dt*spd*p.v*16;p.x+=dt*spd*p.dx;
-     if(p.y<-p.r){p.y=H+p.r;p.x=R(0,W)}if(p.x<-p.r)p.x=W+p.r;else if(p.x>W+p.r)p.x=-p.r;
-     x=p.x;y=p.y;a=B*(rec.effect==='wave'?.35:.6)*(1-tw*.5+tw*.5*Math.sin(p.ph));
+  const E = (() => {
+    let cv = null,
+      cx = null,
+      W = 0,
+      H = 0,
+      sc = 1,
+      raf = 0,
+      last = 0,
+      lastDraw = 0,
+      t = 0,
+      on = false,
+      rec = null,
+      key = "",
+      spr = [],
+      strip = null,
+      drawn = 0;
+    let dim = 1,
+      fFrom = 1,
+      fTo = 1,
+      fStart = 0,
+      fDur = 0,
+      fCb = null;
+    const ps = [];
+    const cache = new Map();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const rgba = (h, a) => {
+      const n = parseInt(h.slice(1), 16);
+      return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+    };
+    function sprite(col, kind) {
+      const k = col + kind;
+      if (cache.has(k)) return cache.get(k);
+      const s = document.createElement("canvas");
+      s.width = s.height = 128;
+      const g = s.getContext("2d"),
+        gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      if (kind === "star") {
+        gr.addColorStop(0, "rgba(255,255,255,1)");
+        gr.addColorStop(0.07, rgba(col, 1));
+        gr.addColorStop(0.22, rgba(col, 0.35));
+        gr.addColorStop(1, rgba(col, 0));
+      } else if (kind === "soft") {
+        gr.addColorStop(0, rgba(col, 0.8));
+        gr.addColorStop(0.45, rgba(col, 0.35));
+        gr.addColorStop(1, rgba(col, 0));
+      } else {
+        gr.addColorStop(0, rgba(col, 0.95));
+        gr.addColorStop(0.6, rgba(col, 0.75));
+        gr.addColorStop(0.82, rgba(col, 0.22));
+        gr.addColorStop(1, rgba(col, 0));
+      }
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+      cache.set(k, s);
+      return s;
     }
-    if(a<.004)continue;
-    cx.globalAlpha=a;cx.drawImage(spr[p.ci],x-p.r,y-p.r,p.r*2,p.r*2);
-   }
+    function makeStrip(c) {
+      const s = document.createElement("canvas");
+      s.width = 512;
+      s.height = 1;
+      const g = s.getContext("2d"),
+        gr = g.createLinearGradient(0, 0, 512, 0),
+        k = c.length;
+      for (let i = 0; i <= k * 2; i++) gr.addColorStop(i / (k * 2), c[i % k]);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 512, 1);
+      return s;
+    }
+    const R = (a, b) => a + Math.random() * (b - a);
+    // エフェクトごとの描画解像度（CSSピクセルに対する倍率）
+    function scaleFor() {
+      const d = Math.min(window.devicePixelRatio || 1, 2),
+        eco = S.il.eco;
+      return {
+        star: eco ? Math.min(d, 1.25) : d,
+        bokeh: eco ? 0.6 : Math.min(d, 1),
+        wave: eco ? 0.3 : 0.5,
+        aurora: eco ? 0.3 : 0.5,
+        candle: eco ? 0.3 : 0.5,
+      }[rec.effect];
+    }
+    const fps = () => (reduce.matches ? 24 : S.il.eco ? 30 : 60);
+    function build() {
+      if (!rec || !W) return;
+      const c = rec.palette,
+        kind =
+          rec.effect === "star"
+            ? "star"
+            : rec.effect === "aurora" || rec.effect === "candle"
+              ? "soft"
+              : "bokeh";
+      spr = c.map((x) => sprite(x, kind));
+      strip = rec.effect === "wave" ? makeStrip(c) : null;
+      const area = Math.min(2.5, Math.max(0.6, (W * H) / (390 * 844))),
+        u = Math.min(W, H) / 390;
+      const base = { bokeh: 26, wave: 10, star: 140, aurora: 6, candle: 0 }[rec.effect];
+      const n = Math.round(
+        base *
+          rec.density *
+          (rec.effect === "aurora" ? 1 : area) *
+          (S.il.eco && rec.effect === "star" ? 0.75 : 1),
+      );
+      ps.length = n;
+      for (let i = 0; i < n; i++) {
+        const p = ps[i] || (ps[i] = {});
+        p.x = R(0, W);
+        p.y = R(0, H);
+        p.x0 = p.x;
+        p.y0 = p.y;
+        p.ci = i % c.length;
+        p.ph = R(0, 6.283);
+        p.v = R(0.5, 1.3);
+        p.dx = R(-6, 6);
+        p.r =
+          rec.effect === "star"
+            ? R(5, 13) * rec.size
+            : rec.effect === "aurora"
+              ? (Math.max(W, H) * R(0.4, 0.65) * rec.size) / 1.5
+              : R(22, 64) * rec.size * u * (rec.effect === "wave" ? 0.8 : 1);
+      }
+    }
+    function size() {
+      if (!cv || !rec) return;
+      W = innerWidth;
+      H = innerHeight;
+      sc = scaleFor();
+      cv.width = Math.max(1, Math.round(W * sc));
+      cv.height = Math.max(1, Math.round(H * sc));
+      cx.setTransform(sc, 0, 0, sc, 0, 0);
+      cx.imageSmoothingEnabled = true;
+      build();
+    }
+    function frame(now) {
+      if (!on) return;
+      raf = requestAnimationFrame(frame);
+      if (now - lastDraw < 1000 / fps() - 2) return; // フレームを間引いて描画回数を抑える
+      lastDraw = now;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (fDur) {
+        const k = Math.min(1, (now - fStart) / fDur);
+        dim = fFrom + (fTo - fFrom) * k;
+        if (k >= 1) {
+          fDur = 0;
+          const cb = fCb;
+          fCb = null;
+          cb && cb();
+        }
+      }
+      const spd = (S.il.sp / 50) * (reduce.matches ? 0.6 : 1),
+        B = (S.il.br / 100) * dim,
+        tw = rec.twinkle;
+      t += dt * spd;
+      cx.globalCompositeOperation = "source-over";
+      cx.globalAlpha = 1;
+      cx.fillStyle = rec.bg;
+      cx.fillRect(0, 0, W, H);
+      if (dim < 1) {
+        cx.globalAlpha = 1 - dim;
+        cx.fillStyle = "#000";
+        cx.fillRect(0, 0, W, H);
+      }
+      if (rec.effect === "wave") {
+        cx.globalAlpha = B * 0.9;
+        cx.drawImage(strip, (t * 14) % 256, 0, 256, 1, 0, 0, W, H);
+      }
+      if (rec.effect === "candle") {
+        // ゆっくりした揺らぎだけを重ねて、速い点滅にならないようにする
+        const f =
+            0.86 +
+            0.06 * Math.sin(t * 2.1) +
+            0.04 * Math.sin(t * 3.3 + 1.3) +
+            0.03 * Math.sin(t * 5.1 + 0.4) * tw,
+          big = Math.max(W, H) * 1.7;
+        cx.globalCompositeOperation = "lighter";
+        cx.globalAlpha = B * f;
+        cx.drawImage(spr[0], W / 2 - big / 2, H * 0.72 - big / 2, big, big);
+        cx.globalAlpha = B * f * 0.6;
+        cx.drawImage(
+          spr[1 % spr.length],
+          W / 2 - big * 0.3,
+          H * 0.72 - big * 0.3,
+          big * 0.6,
+          big * 0.6,
+        );
+      } else {
+        cx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < ps.length; i++) {
+          const p = ps[i];
+          let a,
+            x = p.x,
+            y = p.y;
+          p.ph += dt * spd * p.v * (rec.effect === "star" ? 1.1 : 0.6);
+          if (rec.effect === "star") {
+            const s = (Math.sin(p.ph) + 1) / 2;
+            a = B * ((1 - tw) * 0.55 + tw * s * s);
+          } else if (rec.effect === "aurora") {
+            x = p.x0 + Math.sin(t * 0.12 * p.v + p.ph) * W * 0.28;
+            y = p.y0 + Math.sin(t * 0.09 + p.ph) * H * 0.14;
+            a = B * 0.55;
+          } else {
+            p.y -= dt * spd * p.v * 16;
+            p.x += dt * spd * p.dx;
+            if (p.y < -p.r) {
+              p.y = H + p.r;
+              p.x = R(0, W);
+            }
+            if (p.x < -p.r) p.x = W + p.r;
+            else if (p.x > W + p.r) p.x = -p.r;
+            x = p.x;
+            y = p.y;
+            a =
+              B * (rec.effect === "wave" ? 0.35 : 0.6) * (1 - tw * 0.5 + tw * 0.5 * Math.sin(p.ph));
+          }
+          if (a < 0.004) continue;
+          cx.globalAlpha = a;
+          cx.drawImage(spr[p.ci], x - p.r, y - p.r, p.r * 2, p.r * 2);
+        }
+      }
+      drawn++;
+    }
+    function start() {
+      if (on || !cv || document.hidden) return;
+      on = true;
+      last = lastDraw = performance.now() - 1000;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      on = false;
+      cancelAnimationFrame(raf);
+    }
+    // レシピが変わったときだけ光を作り直す（明るさ・速さは毎フレーム読むだけ）
+    function set() {
+      const I = S.il,
+        p = presets[I.preset];
+      rec = {
+        effect: I.effect,
+        bg: p.backgroundColor,
+        palette: I.colors,
+        density: p.density,
+        size: p.particleSize,
+        twinkle: p.twinkleIntensity,
+      };
+      const k = [I.preset, I.effect, I.colors.join(), I.eco].join("|");
+      if (k !== key) {
+        key = k;
+        size();
+      }
+    }
+    function attach(c) {
+      stop();
+      cv = c;
+      cx = cv.getContext("2d", { alpha: false });
+      key = "";
+      dim = 1;
+      fDur = 0;
+      set();
+      start();
+    }
+    function detach() {
+      stop();
+      cv = null;
+      key = "";
+    }
+    function fade(to, ms, cb) {
+      fFrom = dim;
+      fTo = to;
+      fStart = performance.now();
+      fDur = Math.max(1, ms);
+      fCb = cb || null;
+      if (!on && cb) {
+        dim = to;
+        fDur = 0;
+        fCb = null;
+        cb();
+      }
+    }
+    let rz = 0;
+    const onResize = () => {
+      if (!cv) return;
+      clearTimeout(rz);
+      rz = setTimeout(() => {
+        key = "";
+        set();
+      }, 150);
+    };
+    document.addEventListener("visibilitychange", () => {
+      document.hidden ? stop() : start();
+    });
+    addEventListener("pagehide", stop);
+    addEventListener("resize", onResize);
+    screen.orientation?.addEventListener?.("change", onResize);
+    return {
+      attach,
+      detach,
+      start,
+      stop,
+      set,
+      fade,
+      info: () => ({ w: cv && cv.width, h: cv && cv.height, scale: sc, fps: fps(), drawn, on }),
+    };
+  })();
+
+  /* ===== 画面のスリープ対策・全画面・おやすみタイマー・メニューの自動非表示 ===== */
+  const P = (() => {
+    let wl = null,
+      state = "off",
+      active = false,
+      tmId = 0,
+      hideId = 0;
+    const de = document.documentElement;
+    const fsOK = !!(de.requestFullscreen || de.webkitRequestFullscreen);
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const asleep = () => document.getElementById("il")?.classList.contains("asleep");
+    function status() {
+      const el = document.getElementById("wkst");
+      if (!el) return;
+      el.dataset.s = state;
+      el.textContent = {
+        on: "画面のスリープ防止：オン",
+        off: "画面のスリープ防止：待機中",
+        unsupported:
+          "この端末は自動スリープ防止に対応していません。端末の自動ロックを長めにしてお使いください",
+        failed:
+          "スリープ防止をオンにできませんでした（低電力モード中などは使えないことがあります）",
+      }[state];
+    }
+    async function lock() {
+      if (!active || document.hidden || asleep()) return;
+      if (!("wakeLock" in navigator)) {
+        state = "unsupported";
+        status();
+        return;
+      }
+      if (wl) return;
+      try {
+        wl = await navigator.wakeLock.request("screen");
+        state = "on";
+        wl.addEventListener("release", () => {
+          wl = null;
+          if (state === "on") state = "off";
+          status();
+        });
+      } catch (e) {
+        state = "failed";
+      }
+      status();
+    }
+    function unlock() {
+      try {
+        wl && wl.release();
+      } catch {}
+      wl = null;
+      if (state === "on") state = "off";
+      status();
+    }
+    function fsLabel() {
+      const b = document.querySelector("#fs span");
+      if (b) b.textContent = fsEl() ? "全画面を終了" : fsOK ? "全画面で灯す" : "光だけにする";
+    }
+    async function enterFs() {
+      try {
+        if (de.requestFullscreen) await de.requestFullscreen({ navigationUI: "hide" });
+        else if (de.webkitRequestFullscreen) de.webkitRequestFullscreen();
+      } catch {}
+    }
+    function exitFs() {
+      try {
+        const r = document.exitFullscreen || document.webkitExitFullscreen;
+        if (fsEl() && r) {
+          const x = r.call(document);
+          x && x.catch && x.catch(() => {});
+        }
+      } catch {}
+    }
+    function armHide() {
+      clearTimeout(hideId);
+      if (!active || S.il.hide || !S.il.lit || asleep()) return;
+      hideId = setTimeout(() => {
+        if (!active) return;
+        S.il.hide = true;
+        document.getElementById("il")?.classList.add("hide");
+      }, 10000);
+    }
+    function setTimer(min) {
+      clearTimeout(tmId);
+      S.il.tm = min;
+      if (min) tmId = setTimeout(sleep, min * 60000);
+    }
+    function sleep() {
+      S.il.tm = 0;
+      S.il.hide = false;
+      E.fade(0, 8000, () => {
+        E.stop();
+        const il = document.getElementById("il");
+        if (il) {
+          il.classList.add("asleep");
+          il.classList.remove("hide");
+        }
+        unlock();
+        exitFs();
+      });
+    }
+    function wakeUp() {
+      const il = document.getElementById("il");
+      if (!il) return;
+      il.classList.remove("asleep");
+      E.start();
+      E.fade(1, 1500);
+      lock();
+      syncIl();
+    }
+    function enter() {
+      active = true;
+      lock();
+      armHide();
+    }
+    function leave() {
+      active = false;
+      clearTimeout(tmId);
+      clearTimeout(hideId);
+      S.il.tm = 0;
+      unlock();
+      exitFs();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) lock();
+    });
+    ["fullscreenchange", "webkitfullscreenchange"].forEach((ev) =>
+      document.addEventListener(ev, () => {
+        fsLabel();
+        lock();
+      }),
+    );
+    return {
+      fsOK,
+      fsEl,
+      enterFs,
+      exitFs,
+      fsLabel,
+      status,
+      lock,
+      armHide,
+      setTimer,
+      wakeUp,
+      enter,
+      leave,
+    };
+  })();
+
+  function route() {
+    const h = location.hash.slice(1) || "home";
+    let r = h,
+      arg = null;
+    if (h.startsWith("spot-")) {
+      r = "spot";
+      arg = h.slice(5);
+    }
+    if (h.startsWith("illumi")) {
+      r = "illumi";
+      arg = h.slice(7) || null;
+    }
+    // おうちイルミ表示中のスポット切り替えは、画面を作り直さずに中身だけ更新する
+    if (r === "illumi" && document.getElementById("il")) {
+      applyArg(arg);
+      syncIl();
+      return;
+    }
+    app.innerHTML =
+      r === "map"
+        ? map()
+        : r === "spot"
+          ? detail(arg)
+          : r === "illumi"
+            ? illumi(arg)
+            : r === "collection"
+              ? collection()
+              : home();
+    if (r === "map") {
+      initMap();
+      drawList();
+    } else mapOff();
+    document.documentElement.classList.toggle("lit", r === "illumi");
+    if (r === "illumi") {
+      E.attach(document.getElementById("ilc"));
+      syncIl();
+      P.enter();
+    } else {
+      E.detach();
+      P.leave();
+    }
+    const tab = r === "spot" ? "map" : ["map", "illumi", "collection"].includes(r) ? r : "home";
+    document
+      .querySelectorAll("#tabs a")
+      .forEach((a) =>
+        a.dataset.r === tab
+          ? a.setAttribute("aria-current", "page")
+          : a.removeAttribute("aria-current"),
+      );
+    document.getElementById("tabs").style.display = r === "illumi" ? "none" : "";
+    window.scrollTo(0, 0);
   }
-  drawn++;
- }
- function start(){if(on||!cv||document.hidden)return;on=true;last=lastDraw=performance.now()-1000;raf=requestAnimationFrame(frame)}
- function stop(){on=false;cancelAnimationFrame(raf)}
- // レシピが変わったときだけ光を作り直す（明るさ・速さは毎フレーム読むだけ）
- function set(){
-  const I=S.il,p=presets[I.preset];
-  rec={effect:I.effect,bg:p.backgroundColor,palette:I.colors,density:p.density,size:p.particleSize,twinkle:p.twinkleIntensity};
-  const k=[I.preset,I.effect,I.colors.join(),I.eco].join('|');
-  if(k!==key){key=k;size()}
- }
- function attach(c){stop();cv=c;cx=cv.getContext('2d',{alpha:false});key='';dim=1;fDur=0;set();start()}
- function detach(){stop();cv=null;key=''}
- function fade(to,ms,cb){fFrom=dim;fTo=to;fStart=performance.now();fDur=Math.max(1,ms);fCb=cb||null;if(!on&&cb){dim=to;fDur=0;fCb=null;cb()}}
- let rz=0;const onResize=()=>{if(!cv)return;clearTimeout(rz);rz=setTimeout(()=>{key='';set()},150)};
- document.addEventListener('visibilitychange',()=>{document.hidden?stop():start()});
- addEventListener('pagehide',stop);
- addEventListener('resize',onResize);
- screen.orientation?.addEventListener?.('change',onResize);
- return {attach,detach,start,stop,set,fade,info:()=>({w:cv&&cv.width,h:cv&&cv.height,scale:sc,fps:fps(),drawn,on})};
-})();
+  /* スポットの光を切り替える（履歴を増やさないよう replace で遷移） */
+  function goSpot(id, keep) {
+    S.il.keep = !!keep;
+    location.replace("#illumi-" + id);
+  }
+  function stepSpot(dir, keep) {
+    const i = Math.max(
+      0,
+      spots.findIndex((s) => s.id === S.il.spot),
+    );
+    goSpot(spots[(i + dir + spots.length) % spots.length].id, keep);
+  }
+  /* 光の上のジェスチャー：左右でスポット切り替え、上下で明るさ調整 */
+  let g = null,
+    swipedAt = 0,
+    lvTm = 0;
+  function showLvl() {
+    const l = document.getElementById("lvl");
+    if (!l) return;
+    l.firstChild.style.height = ((S.il.br - 20) / 80) * 100 + "%";
+    l.classList.add("show");
+    clearTimeout(lvTm);
+    lvTm = setTimeout(() => l.classList.remove("show"), 900);
+  }
+  app.addEventListener(
+    "touchstart",
+    (e) => {
+      g = null;
+      if (!e.target.closest("#il") || e.target.closest(".ui,.slp") || e.touches.length > 1) return;
+      const t = e.touches[0];
+      g = { x: t.clientX, y: t.clientY, br: S.il.br, m: null };
+    },
+    { passive: true },
+  );
+  app.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!g) return;
+      const t = e.touches[0],
+        dx = t.clientX - g.x,
+        dy = t.clientY - g.y;
+      if (!g.m && Math.hypot(dx, dy) > 14) g.m = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
+      if (g.m === "v") {
+        S.il.br = Math.round(Math.min(100, Math.max(20, g.br - dy / 3)));
+        showLvl();
+      }
+    },
+    { passive: true },
+  );
+  app.addEventListener("touchend", (e) => {
+    if (!g) return;
+    const m = g.m,
+      dx = e.changedTouches[0].clientX - g.x;
+    g = null;
+    if (m) swipedAt = Date.now();
+    if (m === "h" && Math.abs(dx) > 60) stepSpot(dx < 0 ? 1 : -1, true);
+    if (m === "v") {
+      const r = document.getElementById("br");
+      if (r) r.value = S.il.br;
+      save();
+    }
+  });
+  app.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("#sheet")) P.armHide();
+  });
+  addEventListener("keydown", (e) => {
+    if (!document.getElementById("il") || e.target.matches("input")) return;
+    if (e.key === "ArrowRight") stepSpot(1, true);
+    if (e.key === "ArrowLeft") stepSpot(-1, true);
+    if (e.key === "f" || e.key === "F") document.getElementById("fs")?.click();
+  });
 
-/* ===== 画面のスリープ対策・全画面・おやすみタイマー・メニューの自動非表示 ===== */
-const P=(()=>{
- let wl=null,state='off',active=false,tmId=0,hideId=0;
- const de=document.documentElement;
- const fsOK=!!(de.requestFullscreen||de.webkitRequestFullscreen);
- const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
- const asleep=()=>document.getElementById('il')?.classList.contains('asleep');
- function status(){
-  const el=document.getElementById('wkst');if(!el)return;
-  el.dataset.s=state;
-  el.textContent={on:'画面のスリープ防止：オン',off:'画面のスリープ防止：待機中',unsupported:'この端末は自動スリープ防止に対応していません。端末の自動ロックを長めにしてお使いください',failed:'スリープ防止をオンにできませんでした（低電力モード中などは使えないことがあります）'}[state];
- }
- async function lock(){
-  if(!active||document.hidden||asleep())return;
-  if(!('wakeLock' in navigator)){state='unsupported';status();return}
-  if(wl)return;
-  try{wl=await navigator.wakeLock.request('screen');state='on';wl.addEventListener('release',()=>{wl=null;if(state==='on')state='off';status()})}catch(e){state='failed'}
-  status();
- }
- function unlock(){try{wl&&wl.release()}catch(e){}wl=null;if(state==='on')state='off';status()}
- function fsLabel(){const b=document.querySelector('#fs span');if(b)b.textContent=fsEl()?'全画面を終了':fsOK?'全画面で灯す':'光だけにする'}
- async function enterFs(){try{if(de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});else if(de.webkitRequestFullscreen)de.webkitRequestFullscreen()}catch(e){}}
- function exitFs(){try{const r=(document.exitFullscreen||document.webkitExitFullscreen);if(fsEl()&&r){const x=r.call(document);x&&x.catch&&x.catch(()=>{})}}catch(e){}}
- function armHide(){
-  clearTimeout(hideId);
-  if(!active||S.il.hide||!S.il.lit||asleep())return;
-  hideId=setTimeout(()=>{if(!active)return;S.il.hide=true;document.getElementById('il')?.classList.add('hide')},10000);
- }
- function setTimer(min){clearTimeout(tmId);S.il.tm=min;if(min)tmId=setTimeout(sleep,min*60000)}
- function sleep(){
-  S.il.tm=0;S.il.hide=false;
-  E.fade(0,8000,()=>{E.stop();const il=document.getElementById('il');if(il){il.classList.add('asleep');il.classList.remove('hide')}unlock();exitFs()});
- }
- function wakeUp(){const il=document.getElementById('il');if(!il)return;il.classList.remove('asleep');E.start();E.fade(1,1500);lock();syncIl()}
- function enter(){active=true;lock();armHide()}
- function leave(){active=false;clearTimeout(tmId);clearTimeout(hideId);S.il.tm=0;unlock();exitFs()}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
- ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{fsLabel();lock()}));
- return {fsOK,fsEl,enterFs,exitFs,fsLabel,status,lock,armHide,setTimer,wakeUp,enter,leave};
-})();
-
-function route(){
- const h=location.hash.slice(1)||'home';
- let r=h,arg=null;
- if(h.startsWith('spot-')){r='spot';arg=h.slice(5)}
- if(h.startsWith('illumi')){r='illumi';arg=h.slice(7)||null}
- // おうちイルミ表示中のスポット切り替えは、画面を作り直さずに中身だけ更新する
- if(r==='illumi'&&document.getElementById('il')){applyArg(arg);syncIl();return}
- app.innerHTML=r==='map'?map():r==='spot'?detail(arg):r==='illumi'?illumi(arg):r==='collection'?collection():home();
- if(r==='map'){initMap();drawList()}else mapOff();
- document.documentElement.classList.toggle('lit',r==='illumi');
- if(r==='illumi'){E.attach(document.getElementById('ilc'));syncIl();P.enter()}else{E.detach();P.leave()}
- const tab=r==='spot'?'map':['map','illumi','collection'].includes(r)?r:'home';
- document.querySelectorAll('#tabs a').forEach(a=>a.dataset.r===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.getElementById('tabs').style.display=r==='illumi'?'none':'';
- window.scrollTo(0,0);
-}
-/* スポットの光を切り替える（履歴を増やさないよう replace で遷移） */
-function goSpot(id,keep){S.il.keep=!!keep;location.replace('#illumi-'+id)}
-function stepSpot(dir,keep){const i=Math.max(0,spots.findIndex(s=>s.id===S.il.spot));goSpot(spots[(i+dir+spots.length)%spots.length].id,keep)}
-/* 光の上のジェスチャー：左右でスポット切り替え、上下で明るさ調整 */
-let g=null,swipedAt=0,lvTm=0;
-function showLvl(){const l=document.getElementById('lvl');if(!l)return;l.firstChild.style.height=((S.il.br-20)/80*100)+'%';l.classList.add('show');clearTimeout(lvTm);lvTm=setTimeout(()=>l.classList.remove('show'),900)}
-app.addEventListener('touchstart',e=>{g=null;if(!e.target.closest('#il')||e.target.closest('.ui,.slp')||e.touches.length>1)return;const t=e.touches[0];g={x:t.clientX,y:t.clientY,br:S.il.br,m:null}},{passive:true});
-app.addEventListener('touchmove',e=>{
- if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
- if(!g.m&&Math.hypot(dx,dy)>14)g.m=Math.abs(dx)>Math.abs(dy)?'h':'v';
- if(g.m==='v'){S.il.br=Math.round(Math.min(100,Math.max(20,g.br-dy/3)));showLvl()}
-},{passive:true});
-app.addEventListener('touchend',e=>{
- if(!g)return;const m=g.m,dx=e.changedTouches[0].clientX-g.x;g=null;
- if(m)swipedAt=Date.now();
- if(m==='h'&&Math.abs(dx)>60)stepSpot(dx<0?1:-1,true);
- if(m==='v'){const r=document.getElementById('br');if(r)r.value=S.il.br;save()}
-});
-app.addEventListener('pointerdown',e=>{if(e.target.closest('#sheet'))P.armHide()});
-addEventListener('keydown',e=>{if(!document.getElementById('il')||e.target.matches('input'))return;if(e.key==='ArrowRight')stepSpot(1,true);if(e.key==='ArrowLeft')stepSpot(-1,true);if(e.key==='f'||e.key==='F')document.getElementById('fs')?.click()});
-
-app.addEventListener('click',e=>{
- const b=e.target.closest('button,#il');if(!b)return;
- const d=b.dataset;
- if(d.fav){e.preventDefault();S.fav.has(d.fav)?S.fav.delete(d.fav):S.fav.add(d.fav);save();b.setAttribute('aria-pressed',S.fav.has(d.fav));return}
- if(d.vis){S.visited.has(d.vis)?S.visited.delete(d.vis):S.visited.add(d.vis);save();b.setAttribute('aria-pressed',S.visited.has(d.vis));return}
- if(d.p){S.pref=d.p;document.querySelectorAll('#prefs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===S.pref));drawList();return}
- if(d.col){S.col=d.col;app.innerHTML=collection();return}
- if(d.go){goSpot(d.go);return}
- if(d.step){stepSpot(+d.step);return}
- if(d.reset){applyRecipe(S.il.preset,S.il.spot);syncIl();return}
- if(d.ef){S.il.effect=d.ef;syncIl();return}
- if(d.th){S.il.theme=d.th;S.il.colors=themes[d.th][1];syncIl();return}
- if(d.eco){S.il.eco=!S.il.eco;syncIl();return}
- if(d.tm!==undefined){P.setTimer(+d.tm);syncIl();return}
- if(b.id==='relit'){P.wakeUp();return}
- if(b.id==='favl'){
-  const I=S.il,same=S.favLights.find(l=>l.presetId===I.preset&&l.spotId===I.spot&&l.effectType===I.effect&&l.theme===I.theme&&l.brightness===I.br&&l.speed===I.sp);
-  if(!same){S.favLights.unshift({id:'l'+Date.now().toString(36),presetId:I.preset,spotId:I.spot,effectType:I.effect,palette:I.colors,theme:I.theme,brightness:I.br,speed:I.sp,savedAt:Date.now()});save()}
-  b.innerHTML='<svg><use href="#heart"/></svg>'+(same?'保存済みです':'保存しました');return}
- if(d.rm){const [k,id]=d.rm.split(':');if(k==='fav')S.fav.delete(id);else if(k==='visited')S.visited.delete(id);else S.favLights=S.favLights.filter(l=>l.id!==id);save();app.innerHTML=collection();return}
- if(b.id==='fs'){if(P.fsEl()){P.exitFs();return}P.enterFs();S.il.lit=true;S.il.hide=true;document.getElementById('il').classList.add('hide');P.lock();return}
- if(b.id==='il'&&Date.now()-swipedAt<450)return;
- if(b.id==='il'&&!e.target.closest('.ui,.slp')){S.il.lit=true;S.il.hide=!S.il.hide;b.classList.toggle('hide',S.il.hide);P.armHide()}
-});
-app.addEventListener('input',e=>{
- if(e.target.id==='q'){S.q=e.target.value.trim();drawList()}
- if(e.target.id==='br')S.il.br=+e.target.value;
- if(e.target.id==='spd')S.il.sp=+e.target.value;
-});
-app.addEventListener('change',e=>{if(e.target.id==='br'||e.target.id==='spd')save()});
-addEventListener('hashchange',route);
-route();
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("button,#il");
+    if (!b) return;
+    const d = b.dataset;
+    if (d.fav) {
+      e.preventDefault();
+      S.fav.has(d.fav) ? S.fav.delete(d.fav) : S.fav.add(d.fav);
+      save();
+      b.setAttribute("aria-pressed", S.fav.has(d.fav));
+      return;
+    }
+    if (d.vis) {
+      S.visited.has(d.vis) ? S.visited.delete(d.vis) : S.visited.add(d.vis);
+      save();
+      b.setAttribute("aria-pressed", S.visited.has(d.vis));
+      return;
+    }
+    if (d.p) {
+      S.pref = d.p;
+      document
+        .querySelectorAll("#prefs button")
+        .forEach((x) => x.setAttribute("aria-pressed", x.dataset.p === S.pref));
+      drawList();
+      return;
+    }
+    if (d.col) {
+      S.col = d.col;
+      app.innerHTML = collection();
+      return;
+    }
+    if (d.go) {
+      goSpot(d.go);
+      return;
+    }
+    if (d.step) {
+      stepSpot(+d.step);
+      return;
+    }
+    if (d.reset) {
+      applyRecipe(S.il.preset, S.il.spot);
+      syncIl();
+      return;
+    }
+    if (d.ef) {
+      S.il.effect = d.ef;
+      syncIl();
+      return;
+    }
+    if (d.th) {
+      S.il.theme = d.th;
+      S.il.colors = themes[d.th][1];
+      syncIl();
+      return;
+    }
+    if (d.eco) {
+      S.il.eco = !S.il.eco;
+      syncIl();
+      return;
+    }
+    if (d.tm !== undefined) {
+      P.setTimer(+d.tm);
+      syncIl();
+      return;
+    }
+    if (b.id === "relit") {
+      P.wakeUp();
+      return;
+    }
+    if (b.id === "favl") {
+      const I = S.il,
+        same = S.favLights.find(
+          (l) =>
+            l.presetId === I.preset &&
+            l.spotId === I.spot &&
+            l.effectType === I.effect &&
+            l.theme === I.theme &&
+            l.brightness === I.br &&
+            l.speed === I.sp,
+        );
+      if (!same) {
+        S.favLights.unshift({
+          id: "l" + Date.now().toString(36),
+          presetId: I.preset,
+          spotId: I.spot,
+          effectType: I.effect,
+          palette: I.colors,
+          theme: I.theme,
+          brightness: I.br,
+          speed: I.sp,
+          savedAt: Date.now(),
+        });
+        save();
+      }
+      b.innerHTML = '<svg><use href="#heart"/></svg>' + (same ? "保存済みです" : "保存しました");
+      return;
+    }
+    if (d.rm) {
+      const [k, id] = d.rm.split(":");
+      if (k === "fav") S.fav.delete(id);
+      else if (k === "visited") S.visited.delete(id);
+      else S.favLights = S.favLights.filter((l) => l.id !== id);
+      save();
+      app.innerHTML = collection();
+      return;
+    }
+    if (b.id === "fs") {
+      if (P.fsEl()) {
+        P.exitFs();
+        return;
+      }
+      P.enterFs();
+      S.il.lit = true;
+      S.il.hide = true;
+      document.getElementById("il").classList.add("hide");
+      P.lock();
+      return;
+    }
+    if (b.id === "il" && Date.now() - swipedAt < 450) return;
+    if (b.id === "il" && !e.target.closest(".ui,.slp")) {
+      S.il.lit = true;
+      S.il.hide = !S.il.hide;
+      b.classList.toggle("hide", S.il.hide);
+      P.armHide();
+    }
+  });
+  app.addEventListener("input", (e) => {
+    if (e.target.id === "q") {
+      S.q = e.target.value.trim();
+      drawList();
+    }
+    if (e.target.id === "br") S.il.br = +e.target.value;
+    if (e.target.id === "spd") S.il.sp = +e.target.value;
+  });
+  app.addEventListener("change", (e) => {
+    if (e.target.id === "br" || e.target.id === "spd") save();
+  });
+  addEventListener("hashchange", route);
+  route();
 }
 </script>
 </body>
